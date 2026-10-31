@@ -19,6 +19,7 @@ All notable changes to this project will be documented in this file.
 * Fixed the probabilities calculation in the `WeatherManager:get_period_with_prob` method
 * Refactored code of the `try_remove_stash` function in `itms_manager.script`
 * Added Clear Sky's exo and scientific outfits to the faction trader
+* Fixed LUA error: _g.script:1751: attempt to concatenate local 's' (a nil value)
 
 ### Optimization
 * Memoized time functions: `get_time_days`, `get_time_hours`, `get_time_minutes` and `get_time_factor`
