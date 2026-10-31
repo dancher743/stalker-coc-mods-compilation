@@ -54,6 +54,9 @@ All notable changes to this project will be documented in this file.
 * Memoized time functions: `get_time_days`, `get_time_hours`, `get_time_minutes` and `get_time_factor`
 * Made `npc_on_update` callback sliced
 
+### Framework
+* Added `se_stalker_on_unregister` and `se_monster_on_unregister` callbacks into `axr_main.script`
+
 ## [1.5.5] - 2026-10-26
 
 ### Features

@@ -128,6 +128,14 @@ local function squad_on_update(squad)
 	end
 end
 
+local function se_stalker_on_unregister(se_obj)
+	se_obj_cache[se_obj.id] = nil
+end
+
+local function se_monster_on_unregister(se_obj)
+	se_obj_cache[se_obj.id] = nil
+end
+
 local function on_level_changing()
 	teleport_companions_to_actor()
 end
@@ -214,6 +222,8 @@ function on_game_start()
 	RegisterScriptCallback("squad_on_npc_death",squad_on_npc_death)
 	RegisterScriptCallback("squad_on_register",squad_on_register)
 	RegisterScriptCallback("squad_on_unregister",squad_on_unregister)
+	RegisterScriptCallback("se_stalker_on_unregister",se_stalker_on_unregister)
+	RegisterScriptCallback("se_monster_on_unregister",se_monster_on_unregister)
 	RegisterScriptCallback("on_level_changing",on_level_changing)
 	RegisterScriptCallback("actor_on_update",actor_on_update)
 	RegisterScriptCallback("actor_on_item_drop",actor_on_item_drop)
@@ -881,14 +891,22 @@ local se_obj_cache
 local se_obj_actor_squad_list
 
 local function get_se_obj(obj_id)
-	se_obj_cache = se_obj_cache or {}
-	local se_obj = se_obj_cache[obj_id]
-	
-    if (not se_obj) then
-        se_obj = simulation:object(obj_id)
-        se_obj_cache[obj_id] = se_obj
-    end
-	
+	if (se_obj_cache == nil) then
+		se_obj_cache = {}
+	end
+	local se_obj = se_obj_cache[id]
+	if (se_obj == nil) then
+		se_obj = alife_object(id)
+		if (se_obj and se_obj.group_id ~= 65535) then
+			se_obj_cache[id] = se_obj
+		else
+			se_obj = nil
+		end
+	elseif (se_obj.group_id == 65535) then
+		se_obj_cache[id] = nil
+		se_obj = nil
+	end
+
 	return se_obj
 end
 
@@ -908,8 +926,8 @@ end
 function is_companion(obj)
     local result = false
 	
-	local se_obj = simulation:object(obj:id())
-	if (is_hostage(se_obj) == false) then
+	local se_obj = get_se_obj(obj:id())
+	if (se_obj and is_hostage(se_obj) == false) then
 		result = obj:has_info("npcx_is_companion")
 		if (result == false) then
 			local clist = list_actor_squad_by_id()
