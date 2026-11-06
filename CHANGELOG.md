@@ -15,6 +15,7 @@ All notable changes to this project will be documented in this file.
 * Improved the counter calculation code in case of combat between a smart and map squads
 * Returned original Call of Pripyat night visions
 * Improved night-time NPC reaction to the player and companions flashlights
+* Reduced the cost of the second player name change (from 15,000 RU to 10,000 RU)
 
 ### Fixes
 * Refactored the code of Fast Travel options
