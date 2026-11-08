@@ -18,6 +18,7 @@ All notable changes to this project will be documented in this file.
 * Reduced the cost of the second player name change (from 15,000 RU to 10,000 RU)
 * Added duplication check to the first and last name generation logic
 * Restored original ignore chance of angry stash owner message
+* Added check for counter doublication of a victim squad in `sim_squad_offline_combat.script`
 
 ### Fixes
 * Refactored the code of Fast Travel options
