@@ -20,6 +20,7 @@ All notable changes to this project will be documented in this file.
 * Restored original ignore chance of angry stash owner message
 * Added check for counter doublication of a victim squad in `sim_squad_offline_combat.script`
 * Balanced all teleporting time of the level changers to/from Radar
+* Added "group_id is not equal to 65535" checks to `ReportDeathByOfflineCombat` method in `DynamicNewsManager`
 
 ### Fixes
 * Refactored the code of Fast Travel options
