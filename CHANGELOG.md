@@ -56,6 +56,7 @@ All notable changes to this project will be documented in this file.
 
 ### Framework
 * Added `se_stalker_on_unregister` and `se_monster_on_unregister` callbacks into `axr_main.script`
+* Added `se_item_on_unregister` callback into `axr_main.script`
 
 ## [1.5.5] - 2026-10-26
 

@@ -77,6 +77,9 @@ local intercepts = {
 	se_actor_on_STATE_Write		= {},
 	se_actor_on_STATE_Read		= {},
 
+	-- se_item.script
+	se_item_on_unregister		= {},
+
 	-- xr_corpse_detection.script
 	npc_on_get_all_from_corpse 	= {},
 
