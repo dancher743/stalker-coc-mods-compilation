@@ -22,6 +22,7 @@ All notable changes to this project will be documented in this file.
 * Balanced all teleporting time of the level changers to/from Radar
 * Added "group_id is not equal to 65535" checks to `ReportDeathByOfflineCombat` method in `DynamicNewsManager`
 * Removed "in combat" state from undisguising
+* Decreased cost of `p90` in `ecolog_loadout`
 
 ### Fixes
 * Refactored the code of Fast Travel options
