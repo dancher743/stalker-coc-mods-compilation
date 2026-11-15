@@ -663,7 +663,9 @@ local function finalize()
 end
 
 local function actor_on_first_update()
-	initialize()
+	if (get_check_option("offline_combat")) then
+		initialize()
+	end
 	UnregisterScriptCallback("actor_on_first_update",actor_on_first_update)
 end
 
