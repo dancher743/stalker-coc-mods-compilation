@@ -25,6 +25,7 @@ All notable changes to this project will be documented in this file.
 * Removed "in combat" state from undisguising
 * Decreased cost of `p90` in `ecolog_loadout`
 * Refactored local fields in `level_weathers.script`
+* Extended rank-based weapon list of find weapon tasks
 
 ### Fixes
 * Refactored the code of Fast Travel options
