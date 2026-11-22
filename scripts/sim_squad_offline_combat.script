@@ -53,6 +53,7 @@ local smart_combat_victims = {}
 
 local is_initialized
 local loot_items
+local loot_mutant_communities
 local update_timer
 local update_queue_timer
 local combat_squads_table
@@ -120,7 +121,7 @@ local function calculate_squad_power(squad)
 end
 
 local function relocate_loot(is_killer_stalker, is_victim_stalker, killer_community, se_killer, se_victim)
-	if (is_killer_stalker and not is_victim_stalker) then
+	if (is_killer_stalker and not is_victim_stalker and loot_mutant_communities[killer_community]) then
 		local killer_items = loot_items[se_killer.id]
 		if (killer_items) then
 			local t = {}
@@ -633,6 +634,8 @@ local function initialize()
 	update_queue_timer = 0
 	is_survival_mode = IsSurvivalMode()
 	actor_level_id = game_graph():vertex(alife():actor().m_game_vertex_id):level_id()
+	local ini = ini_file("ai_tweaks\\xr_corpse_detection.ltx")
+	loot_mutant_communities = alun_utils.collect_section(ini,"loot_mutant_communities",true)
 	RegisterScriptCallback("actor_on_update",actor_on_update)
 	
 	is_initialized = true
@@ -657,6 +660,7 @@ local function finalize()
 	update_queue_timer = nil
 	is_survival_mode = nil
 	actor_level_id = nil
+	loot_mutant_communities = nil
 	
 	is_initialized = false
 	if dbg then printf_dbg("finalized") end
