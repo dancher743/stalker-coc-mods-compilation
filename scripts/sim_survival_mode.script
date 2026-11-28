@@ -34,9 +34,9 @@ function try_get_simulation_section(smart_name)
 	local simulation_section = t[math.random(#t)]
 	if (simulation_section == "simulation_zombie" and has_chance(10)) then
 		simulation_section = "simulation_zombie_ghost"
-	elseif (simulation_section == "zombied_sim_squad_") then
+	elseif (simulation_section == t[3]) then
 		t = squad_name_postfixes
-		simulation_section = simulation_section..t[math.random(#t)]
+		simulation_section = simulation_section .. t[math.random(#t)]
 	end
 	
 	return simulation_section

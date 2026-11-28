@@ -46,6 +46,7 @@ All notable changes to this project will be documented in this file.
 - Disabled player movement slowdown caused by acidic and thermal anomalies
 - Improved the map spot of squad leader message
 - Increased reputation for completing a bounty hunt peacefully from 20 to 100
+- Small refactoring of the NPC spawn code for Survival mode
 
 ### Fixes
 - Refactored the code of Fast Travel options
