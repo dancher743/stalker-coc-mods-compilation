@@ -99,16 +99,9 @@ local function actor_on_after_sleep()
 	is_update_paused = false
 end
 
-local function save_state(data)
-	if (not data.food_degradation) then
-		data.food_degradation = {}
-	end
-	data.food_degradation.conditions = conditions
-end
-
-local function load_state(data)
-	if (data.food_degradation) then
-		conditions = data.food_degradation.conditions or {}
+local function load_state(m_data)
+	if (m_data.food_degradation and m_data.food_degradation.conditions) then
+		conditions = m_data.food_degradation.conditions
 	end
 end
 
@@ -129,7 +122,9 @@ local function initialize()
 	end
 
 	food = {}
-	conditions = conditions or {}
+	if (conditions == nil) then
+		conditions = {}
+	end
 	local function iterator(_, item)
 		try_add_item(item)
     end
@@ -171,8 +166,11 @@ end
 
 function on_game_start()
 	RegisterScriptCallback("on_game_load", on_game_load)
-	RegisterScriptCallback("save_state",save_state)
 	RegisterScriptCallback("load_state",load_state)
+end
+
+function is_enabled()
+	return is_initialized
 end
 
 function forced_update()

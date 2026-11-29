@@ -806,6 +806,7 @@ local weapon_classes
 local artefact_classes
 local anomaly_classes
 local underground_levels
+local food_classes
 
 function IsOutfit(o,c)
 	if not c then
@@ -1969,6 +1970,19 @@ function IsUndergroundLevel(level_name)
 		}
 	end	
 	return underground_levels[level_name]
+end
+
+function IsFood(o,c)
+	if not (c) then
+		c = o and o:clsid()
+	end
+	if not (food_classes) then
+		food_classes = {
+			[clsid.obj_food]		= true,
+			[clsid.obj_food_s]		= true,
+		}
+	end
+	return c and food_classes[c] or false
 end
 
 function TeleportActorToSmart(smart)

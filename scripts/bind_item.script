@@ -7,7 +7,6 @@ end
 class "item_binder" (object_binder)
 -- Class constructor
 function item_binder:__init(obj) super(obj)
-
 end
 -- Class update
 function item_binder:update(delta)
@@ -26,15 +25,78 @@ function item_binder:net_spawn(sobject)
     if not(object_binder.net_spawn(self, sobject)) then
         return false
     end
+	if (USE_MARSHAL) then
+		RegisterScriptCallback("save_state",self)
+	end
+
 	if (sobject.remaining_uses and sobject.remaining_uses > 0 and sobject.remaining_uses <= self.object:get_max_uses()) then
 		--printf("set remaining_uses on net spawn %s",sobject.remaining_uses)
 		self.object:set_remaining_uses(tonumber(sobject.remaining_uses) or 1)
 	end
+
+	local obj_id = self.object:id()
+	local function postpone_for_next_frame()
+		local obj = level.object_by_id(obj_id)
+		if (obj == nil) then
+			return
+		end
+		local m_data = alife_storage_manager.get_state()
+		if (m_data) then
+			local conditions = m_data.food_degradation and m_data.food_degradation.conditions
+			if (conditions) then
+				local condition = conditions[obj:id()]
+				if (condition) then
+					obj:set_condition(condition)
+				end
+			end
+		end
+	end
+	SkipFrame(postpone_for_next_frame)
+
     return true
 end
 -- Net destroy
 function item_binder:net_destroy()
+	if (USE_MARSHAL) then
+		self:save_state(alife_storage_manager.get_state())
+		UnregisterScriptCallback("save_state",self)
+	end
+
 	object_binder.net_destroy(self)
+end
+-- Save food condition
+function item_binder:save_food_condition(m_data, id, condition)
+	if (condition == nil and not m_data.food_degradation) then
+		return
+	end
+
+	if (m_data.food_degradation == nil) then
+		m_data.food_degradation = {}
+	end
+	if (m_data.food_degradation.conditions == nil) then
+		m_data.food_degradation.conditions = {}
+	end
+
+	m_data.food_degradation.conditions[id] = condition
+end
+-- Save state
+function item_binder:save_state(m_data)
+	if not (self.object and m_data) then
+		return
+	end
+
+	local obj = self.object
+	if (IsFood(obj) and food_degradation.is_enabled()) then
+		local obj_id = obj:id()
+		if (alife_object(obj_id)) then
+			local condition = obj:condition()
+			if (condition < 1) then
+				self:save_food_condition(m_data, obj_id, condition)
+			end
+		else
+			self:save_food_condition(m_data, obj_id, nil)
+		end
+	end
 end
 -- Save
 function item_binder:save(stpk)
