@@ -855,8 +855,6 @@ function FalloutManager:on_level_changing()
 	if (self.fallout_in_progress) then
 		self.skip_message = true
 		self:skip()
-	else
-		self:shift()
 	end
 end
 

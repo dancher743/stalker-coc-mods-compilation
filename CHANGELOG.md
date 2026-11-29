@@ -75,6 +75,7 @@ All notable changes to this project will be documented in this file.
 - Fixed delays of angry stash owner message and response in Dynamic News
 - Fixed usages of `save_state` callback in binder scripts
 - Fixed the trading of borrowed items
+- Fixed fallout skip by level changing
 
 ### Optimization
 - Memoized time functions: `get_time_days`, `get_time_hours`, `get_time_minutes` and `get_time_factor`
