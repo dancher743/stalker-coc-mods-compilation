@@ -1417,3 +1417,33 @@ overheat_time_quant 					= 0.90
 overheat_decr_quant 					= 0.15
 overheat_threshold 						= 150.00
 overheat_particles 						= industrial_particles\exhaust_workshop_1_small
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Added by Dancher
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[lab_x18_psy_helmet_documents]:identity_immunities
+GroupControlSection	= spawn_group
+discovery_dependency = 
+$spawn 				= "devices\quest_items\dar_x18_psy_helmet_documents"
+;$prefetch 			= 32
+class				= II_ATTCH
+cform				= skeleton
+visual				= equipments\item_document_1.ogf
+radius				= 1
+quest_item			= false
+can_trade           = false
+
+description			= lab_x18_psy_helmet_documents_desc
+
+inv_name			= lab_x18_psy_helmet_documents_name
+inv_name_short		= lab_x18_psy_helmet_documents_name
+inv_weight			= 0
+
+inv_grid_width     = 2
+inv_grid_height    = 1
+inv_grid_x         = 18
+inv_grid_y         = 24
+cost				= 0
+
+story_id			= lab_x18_psy_helmet_documents

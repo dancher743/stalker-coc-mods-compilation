@@ -141,4 +141,13 @@
 	<string id="item_doc_mon_con_name_desc">
 		<text>Documents which describe the operating mechanism and main technical characteristics of a more advanced electromagnetic device.\nThere is a note inside the documents which reads: "Documents must be returned to X-8, the central laboratory. I will be busy, so deliver them yourself. - N. Lebedev"</text>
 	</string>
+
+	<!-- Added by Dancher -->
+
+	<string id="lab_x18_psy_helmet_documents_name">
+		<text>Shielding elements specification</text>
+	</string>
+	<string id="lab_x18_psy_helmet_documents_desc">
+		<text>Technical documentation from Lab X-18 containing data on frequency filters used when operating the Kaymanov emitter. Includes precise harmonic tables of the informational field and schematics for its compensation. Indispensable information for rapid calibration of protective devices.</text>
+	</string>
 </string_table>
