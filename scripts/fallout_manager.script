@@ -173,11 +173,15 @@ function FalloutManager:finish()
 	--self.atmosfear.debugMessages[1]:SetText("Fallout ended -> in progress = "..tostring(self.fallout_in_progress))
 end
 
-function FalloutManager:skip()
+function FalloutManager:show_skip_message()
 	if not self.skip_message then
 		news_manager.send_tip(db.actor, "st_fallout_while_asleep", nil, "recent_surge", nil, nil)
 		self.skip_message = true
 	end
+end
+
+function FalloutManager:skip()
+	self:show_skip_message()
 	self:finish()
 end
 
@@ -852,9 +856,10 @@ function FalloutManager:on_level_changing()
 		return
 	end
 	
-	if (self.fallout_in_progress) then
+	if (self.phase) then
 		self.skip_message = true
 		self:skip()
+		utils.save_var(db.actor, "fallout_skipped_on_level_changing", true)
 	end
 end
 
@@ -973,6 +978,17 @@ local function load_state(m_data)
 	m_data.FalloutManager = nil
 end
 
+local function actor_on_first_update()
+	local has_skipped = utils.load_var(db.actor, "fallout_skipped_on_level_changing", false)
+
+	if (has_skipped) then
+		local m = get_fallout_manager()
+		m.skip_message = false
+		m:show_skip_message()
+		utils.save_var(db.actor, "fallout_skipped_on_level_changing", false)
+	end
+end
+
 local function on_level_changing()
 	local m = get_fallout_manager()
 	m:on_level_changing()
@@ -1029,6 +1045,7 @@ end
 function on_game_start()
 	RegisterScriptCallback("save_state", save_state)
 	RegisterScriptCallback("load_state", load_state)
+	RegisterScriptCallback("actor_on_first_update",actor_on_first_update)
 	RegisterScriptCallback("on_level_changing",on_level_changing)
 end
 
