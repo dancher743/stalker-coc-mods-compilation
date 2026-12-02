@@ -145,9 +145,9 @@
 	<!-- Added by Dancher -->
 
 	<string id="lab_x18_psy_helmet_documents_name">
-		<text>Shielding elements specification</text>
+		<text>Protection regulations</text>
 	</string>
 	<string id="lab_x18_psy_helmet_documents_desc">
-		<text>Technical documentation from Lab X-18 containing data on frequency filters used when operating the Kaymanov emitter. Includes precise harmonic tables of the informational field and schematics for its compensation. Indispensable information for rapid calibration of protective devices.</text>
+		<text>Official safety instructions for Lab X-18 personnel operating near the Kaymanov emitter. The document includes a section on tuning individual protective equipment. Indispensable information for rapid calibration of shielding devices.</text>
 	</string>
 </string_table>
