@@ -118,3 +118,37 @@ end
 function actor_dont_has_good_psi_helmet_task_completed(a,b)
 	return not actor_has_good_psi_helmet_task_completed(a,b)
 end
+
+-- Added by Dancher --
+
+function actor_has_psy_helmet_documents()
+	return db.actor:object("lab_x18_psy_helmet_documents") ~= nil
+end
+
+function skip_psi_helmet_upgrade()
+	local item = db.actor:object("lab_x18_psy_helmet_documents")
+	if (item) then
+		news_manager.relocate_item(db.actor, "out", "lab_x18_psy_helmet_documents")
+		local se_item = alife_object(item:id())
+		if (se_item) then
+			alife_release(se_item)
+		end
+	end
+
+	local name = "psi_helmet_upgrade_skip"
+	local action = "dialogs_yantar.set_psi_helmet_upgrade_task_stage_to_2()"
+	local min = math.random(20,30)
+	game_timers.start_timer(name, action, 0, min, 0)
+end
+
+function set_psi_helmet_upgrade_task_stage_to_2()
+	if (actor_has_good_psi_helmet_task_completed()) then
+		return
+	end
+
+	local tm = task_manager.get_task_manager()
+	local task = tm.task_info["yan_stalker_sakharov_psi_helmet_upgrade"]
+	if (task) then
+		task.stage = 2
+	end
+end

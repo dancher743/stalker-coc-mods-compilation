@@ -175,6 +175,22 @@
             </phrase>
 		</phrase_list>
 	</dialog>
+	<dialog id="yan_stalker_sakharov_upgrade_psi_helmet_skip">
+		<has_info>yan_stalker_sakharov_psi_helmet_upgrade</has_info>
+		<dont_has_info>yan_stalker_sakharov_actor_give_psy_helmet_documents</dont_has_info>
+		<precondition>dialogs_yantar.actor_has_psy_helmet_documents</precondition>
+		<phrase_list>
+			<phrase id="0">
+				<text>yan_stalker_sakharov_upgrade_psi_helmet_skip_0</text>
+				<next>1</next>
+			</phrase>
+			<phrase id="1">
+				<text>yan_stalker_sakharov_upgrade_psi_helmet_skip_1</text>
+				<action>dialogs_yantar.skip_psi_helmet_upgrade</action>
+				<give_info>yan_stalker_sakharov_actor_give_psy_helmet_documents</give_info>
+			</phrase>
+		</phrase_list>
+	</dialog>
 <!-- yan_ecolog_vasilyev -->
    <dialog id="yan_ecolog_vasilyev_start_dialog">
         <phrase_list>

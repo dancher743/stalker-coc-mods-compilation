@@ -91,6 +91,13 @@
 	<string id="yan_stalker_sakharov_npc_psi_helmet_3_1">
 		<text>Very well. Don't worry, we'll keep the psi-helmet for later.</text>
 	</string>
+	
+	<string id="yan_stalker_sakharov_upgrade_psi_helmet_skip_0">
+		<text>I have some information that might speed up final calibrations.</text>
+	</string>
+	<string id="yan_stalker_sakharov_upgrade_psi_helmet_skip_1">
+		<text>Allow me to take a look. Hmm... Let's see... Indeed! These regulations describe the tuning process for similar psi-protection devices in great detail. Come back to me in about half an hour-we'll see how much this data helps speed up the calibration progress.</text>
+	</string>
 <!-- yan_merc_guards -->
 	<string id="yan_merc_guards_start_2">
 		<text>You're in the wrong place, buddy! And you better leave before we make it the wrong time, too.</text>
