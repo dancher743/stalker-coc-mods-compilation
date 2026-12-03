@@ -1,0 +1,98 @@
+--
+-- Savable in-game timers.
+-- Copyright: Shadows Addon
+-- Author: Ray Twitty aka Shadows
+-- Adaptation for CoC: Dancher
+--
+
+local timers = {}
+local timers_elapsed = {}
+
+local function actor_on_update()
+	local game_time = game.get_game_time()
+
+	for name, params in pairs(timers) do
+		if (params.time:diffSec(game_time) < 1) then
+			table.insert(timers_elapsed, name)
+		end
+	end
+
+	for i = #timers_elapsed, 1, -1 do
+		local name = timers_elapsed[i]
+		timers_elapsed[i] = nil
+		local params = timers[name]
+		local func = loadstring(params.action)
+		stop_timer(name)
+		func()
+	end
+end
+
+local function save_state(m_data)
+	if not (m_data.game_timers) then
+		m_data.game_timers = {}
+	end
+
+	local timers_data = {}
+
+	for name, params in pairs(timers) do
+		timers_data[name] = { utils.CTime_to_table(params.time), params.action }
+	end
+
+	m_data.game_timers.timers = timers_data
+end
+
+local function load_state(m_data)
+	if not (m_data.game_timers) then
+		return
+	end
+
+	local timers_data = m_data.game_timers.timers
+
+	for name, timer_data in pairs(timers_data) do
+		timers[name] = {}
+		timers[name].time = utils.CTime_from_table(timer_data[1])
+		timers[name].action = timer_data[2]
+	end
+end
+
+local function on_game_load()
+	if (is_empty(timers) == false) then
+		RegisterScriptCallback("actor_on_update", actor_on_update)
+	end
+end
+
+function start_timer(name, action, sec, min, hour)
+	if not sec then sec = 0 end
+	if not min then min = 0 end
+	if not hour then hour = 0 end
+
+	if (is_empty(timers)) then
+		RegisterScriptCallback("actor_on_update", actor_on_update)
+	end
+
+	timers[name] = {}
+	local time = game.CTime()
+	time:setHMS(hour, min, sec)
+	timers[name].time = time + game.get_game_time()
+	timers[name].action = action
+end
+
+function stop_timer(name)
+	if (timers[name]) then
+		timers[name] = nil
+	end
+
+	if (is_empty(timers)) then
+		UnregisterScriptCallback("actor_on_update", actor_on_update)
+	end
+end
+
+function has_timer(name)
+	return timers[name] ~= nil
+end
+
+function on_game_start()
+    RegisterScriptCallback("on_game_load", on_game_load)
+	RegisterScriptCallback("save_state", save_state)
+	RegisterScriptCallback("load_state", load_state)
+end

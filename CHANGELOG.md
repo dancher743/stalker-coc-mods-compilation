@@ -96,6 +96,7 @@ All notable changes to this project will be documented in this file.
 - Renamed `actor_on_awoke_after_sleeping` callback to `actor_on_after_sleep`
 - Added `hide_actor_menu` and `get_nearest_anomaly` functions to `utils.script`
 - Added `IsFood` function to `_g.script`
+- Added `game_timers.script` to provide savable in-game timers (from RMA Shadows Addon)
 
 ## [1.5.5] - 2026-10-26
 
