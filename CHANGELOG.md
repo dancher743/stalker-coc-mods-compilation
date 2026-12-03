@@ -6,8 +6,9 @@ All notable changes to this project will be documented in this file.
 
 ### Features
 - Now Guide's job as a full-fledged job
-- Artifact Merger item. Look for this item at the Military Outpost in Cordon after disabling the Brain Scorcher
-- Added the Returner item, allowing players to mark a position and teleport back to it instead of save-scumming. Look for this item at the Abandoned Lab in Generators
+- Added the Artifact Merger item. Look for this item at the Military Outpost in Cordon after disabling the Brain Scorcher
+- Added the Returner item, allowing players to mark a position and teleport back to it instead of save/load. Look for this item at the Abandoned Lab in Generators
+- Added the Safety regulations item to Lab X-18. Allows you speed up the psi-helmet calibration
 - Added a new type of news to Dynamic News: "Zone State"
 - Extended Hand radio item! Can be used to issue commands to a military helicopter after attacking a stalker or a mutant.
 - Added food degradation (with option, false by default) and Food analyzer item at the Vehicle Station in Cordon
