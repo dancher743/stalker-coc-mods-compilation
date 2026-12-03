@@ -145,9 +145,9 @@
 	<!-- Added by Dancher -->
 
 	<string id="lab_x18_psy_helmet_documents_name">
-		<text>Protection regulations</text>
+		<text>Safety regulations</text>
 	</string>
 	<string id="lab_x18_psy_helmet_documents_desc">
-		<text>Official safety instructions for Lab X-18 personnel operating near the Kaymanov emitter. The document includes a section on tuning individual protective equipment. Indispensable information for rapid calibration of shielding devices.</text>
+		<text>Official safety regulations for Lab X-18 personnel operating near the Kaymanov emitter. The document includes a section on tuning individual protective equipment. Indispensable information for rapid calibration of shielding devices.</text>
 	</string>
 </string_table>
