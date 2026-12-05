@@ -48,6 +48,7 @@ All notable changes to this project will be documented in this file.
 * Fixed usages of `save_state` callback in binder scripts
 * Fixed fallout skip by level changing
 * Fixed the controller melee attack when hit by the player from a distance
+* Reverted distance calculation improvement of Offline Combats
 
 ### Optimization
 * Memoized time functions: `get_time_days`, `get_time_hours`, `get_time_minutes` and `get_time_factor`
