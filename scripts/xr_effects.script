@@ -2089,16 +2089,10 @@ function drx_sl_reward_stash( actor, npc, p )
 		local bonus = {}
 
 		-- Select bonus item:
-		local bonus_item = bonus_items[math.random( #bonus_items )]
-		
-		if ( math.random( 100 ) <= 50 ) then
-			-- Randomly add unique weapon to stash:
-			if (coc_treasure_manager.try_add_unique_weapon(bonus) == false) then
-				table.insert( bonus, bonus_item )
-			end
-		else
-			table.insert( bonus, bonus_item )
-		end
+		local bonus = {bonus_items[math.random( #bonus_items )]}
+
+		-- Randomly add unique weapon to stash:
+		coc_treasure_manager.try_add_unique_weapon(bonus)
 
 		-- Randomly add toolkit to stash:
 		if ( math.random( 100 ) < 25 ) then

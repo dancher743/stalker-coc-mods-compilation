@@ -51,6 +51,7 @@ All notable changes to this project will be documented in this file.
 * Fixed the controller melee attack when hit by the player from a distance
 * Reverted distance calculation improvement of Offline Combats
 * Added a code to Offline Combats to exclude working with "ghost" objects
+* Fixed adding unique weapons to stashes
 
 ### Optimization
 * Memoized time functions: `get_time_days`, `get_time_hours`, `get_time_minutes` and `get_time_factor`
@@ -60,6 +61,7 @@ All notable changes to this project will be documented in this file.
 ### Framework
 * Added `se_stalker_on_unregister` and `se_monster_on_unregister` callbacks into `axr_main.script`
 * Added `se_item_on_unregister` callback into `axr_main.script`
+* Added an index as a return value to `random_in_itable` function in `utils.script`
 
 ## [1.5.5] - 2026-10-26
 
