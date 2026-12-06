@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [1.5.6] - Unreleased
+## [1.6.0] - Unreleased
 
 ### Features
 - Now Guide's job as a full-fledged job
