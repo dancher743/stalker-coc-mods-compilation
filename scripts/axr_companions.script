@@ -19,6 +19,29 @@ local _current_combat_mode = 1
 local _current_stealth_mode = true
 local _particle_valid = nil
 local _particle_invalid = nil
+
+------------------------------------------
+-- Sever Object Cache
+------------------------------------------
+local se_obj_cache = {}
+
+local function get_se_obj(id)
+	local se_obj = se_obj_cache[id]
+	if (se_obj == nil) then
+		se_obj = alife_object(id)
+		if (se_obj and se_obj.group_id ~= 65535) then
+			se_obj_cache[id] = se_obj
+		else
+			se_obj = nil
+		end
+	elseif (se_obj.group_id == 65535) then
+		se_obj_cache[id] = nil
+		se_obj = nil
+	end
+
+	return se_obj
+end
+
 ------------------------------------------
 -- Localized Functions
 ------------------------------------------
@@ -887,28 +910,7 @@ end
 local invulnerability_option_name = "companions_invulnerability"
 local simulation = alife()
 local option_name
-local se_obj_cache
 local se_obj_actor_squad_list
-
-local function get_se_obj(obj_id)
-	if (se_obj_cache == nil) then
-		se_obj_cache = {}
-	end
-	local se_obj = se_obj_cache[id]
-	if (se_obj == nil) then
-		se_obj = alife_object(id)
-		if (se_obj and se_obj.group_id ~= 65535) then
-			se_obj_cache[id] = se_obj
-		else
-			se_obj = nil
-		end
-	elseif (se_obj.group_id == 65535) then
-		se_obj_cache[id] = nil
-		se_obj = nil
-	end
-
-	return se_obj
-end
 
 function has_companion()
 	local result = false

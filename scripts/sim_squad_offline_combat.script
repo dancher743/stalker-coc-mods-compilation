@@ -85,9 +85,6 @@ local function printf_dbg(msg,...)
 end
 
 local function get_se_obj(id)
-	if (se_objs_cache == nil) then
-		se_objs_cache = {}
-	end
 	local se_obj = se_objs_cache[id]
 	if (se_obj == nil) then
 		se_obj = alife_object(id)
@@ -176,7 +173,8 @@ local function relocate_loot(is_killer_stalker, is_victim_stalker, killer_commun
 			local killer_items = loot_items[se_killer.id]
 
 			if (killer_items) then
-				local killer_item = create_item_se(victim_item:section_name(), se_killer)
+				local killer_item = alife():create(victim_item:section_name(), se_killer.position, 
+					se_killer.m_level_vertex_id, se_killer.m_game_vertex_id, se_killer.id)
 				table.insert(killer_items, killer_item.id)
 				-- if dbg then printf_dbg("loot relocated!") end
 			end
@@ -376,7 +374,7 @@ local function prepare_combats(squads)
 						local can_combat = false
 						local is_smart_combat = false
 						
-                        if (squad2.position:distance_to_sqr(squad1.position) <= combat_distance) then
+                        if (squad2.position:distance_to_sqr(squad1.position) <= get_combat_distance()) then
 							if (squad1.current_target_id == nil and squad2.current_target_id == nil) then
 								can_combat = has_chance(map_combat_chance)
 							elseif (squad1.current_target_id == squad2.current_target_id) then
@@ -709,6 +707,7 @@ local function initialize()
 	actor_level_id = game_graph():vertex(alife():actor().m_game_vertex_id):level_id()
 	local ini = ini_file("ai_tweaks\\xr_corpse_detection.ltx")
 	loot_mutant_communities = alun_utils.collect_section(ini,"loot_mutant_communities",true)
+	se_objs_cache = {}
 	RegisterScriptCallback("actor_on_update",actor_on_update)
 	RegisterScriptCallback("se_obj_on_before_release",se_obj_on_before_release)
 	RegisterScriptCallback("se_stalker_on_unregister",se_npc_on_unregister)
@@ -742,6 +741,7 @@ local function finalize()
 	is_survival_mode = nil
 	actor_level_id = nil
 	loot_mutant_communities = nil
+	se_objs_cache = nil
 	
 	is_initialized = false
 	if dbg then printf_dbg("finalized") end
