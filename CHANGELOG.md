@@ -80,6 +80,7 @@ All notable changes to this project will be documented in this file.
 - Fixed the trading of borrowed items
 - Fixed fallout skip by level changing
 - Fixed the controller melee attack when hit by the player from a distance
+- Fixed adding unique weapons to stashes
 
 ### Optimization
 - Memoized time functions: `get_time_days`, `get_time_hours`, `get_time_minutes` and `get_time_factor`
@@ -100,6 +101,7 @@ All notable changes to this project will be documented in this file.
 - Added `hide_actor_menu` and `get_nearest_anomaly` functions to `utils.script`
 - Added `IsFood` function to `_g.script`
 - Added `game_timers.script` to provide savable in-game timers (from RMA Shadows Addon)
+- Added an index as a return value to `random_in_itable` function in `utils.script`
 
 ## [1.5.5] - 2026-10-26
 
