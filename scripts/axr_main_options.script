@@ -342,26 +342,36 @@ end
 ------------------------------------
 local check_option_type = "check"
 local check_option_name_prefix = "enable_"
+local check_option_name_cache = {}
+local list_option_type = "list"
 
 function get_check_option(name)
 	return get_option(name, check_option_type, nil)
 end
 
-function get_option(name, type, subtype)
+function get_option(name, opt_type, opt_subtype)
+	if (name == nil or name == STR_EMPTY) then
+		return nil
+	end
+
 	local config = axr_main.config
-	local value = nil
-	
-	if (type == check_option_type) then
-		value = config:r_value(MM_OPTIONS,check_option_name_prefix..name,1,false)
-	elseif (type == "list") then
-		if (subtype == STR_BOOLEAN) then
-			value = config:r_value(MM_OPTIONS,name,1,false)
-		elseif (subtype == STR_NUMBER) then
-			value = config:r_value(MM_OPTIONS,name,2,-1)
+
+	if (opt_type == check_option_type) then
+		local name_full = check_option_name_cache[name]
+		if (name_full == nil) then
+			name_full = check_option_name_prefix .. name
+			check_option_name_cache[name] = name_full
+		end
+		return config:r_value(MM_OPTIONS, name_full, 1, false)
+	elseif (opt_type == list_option_type) then
+		if (opt_subtype == STR_BOOLEAN) then
+			return config:r_value(MM_OPTIONS, name, 1, false)
+		elseif (opt_subtype == STR_NUMBER) then
+			return config:r_value(MM_OPTIONS, name, 2, -1)
 		else
-			value = config:r_value(MM_OPTIONS,name,0,STR_EMPTY)
+			return config:r_value(MM_OPTIONS, name, 0, STR_EMPTY)
 		end
 	end
-	
-	return value
+
+	return nil
 end

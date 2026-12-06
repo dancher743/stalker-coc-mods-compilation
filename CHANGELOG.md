@@ -30,6 +30,7 @@ All notable changes to this project will be documented in this file.
 * Improved the map spot of squad leader message
 * Increased reputation for completing a bounty hunt peacefully from 20 to 100
 * Added fallout skip message after level change
+* Refactored `get_option` function in `axr_main_options.script`
 
 ### Fixes
 * Refactored the code of Fast Travel options
@@ -54,6 +55,7 @@ All notable changes to this project will be documented in this file.
 ### Optimization
 * Memoized time functions: `get_time_days`, `get_time_hours`, `get_time_minutes` and `get_time_factor`
 * Made `npc_on_update` callback sliced
+* Optimized `get_option` function in `axr_main_options.script`
 
 ### Framework
 * Added `se_stalker_on_unregister` and `se_monster_on_unregister` callbacks into `axr_main.script`
