@@ -585,8 +585,6 @@ local function initialize()
 	RegisterScriptCallback("se_stalker_on_unregister",se_npc_on_unregister)
 	RegisterScriptCallback("se_monster_on_unregister",se_npc_on_unregister)
 	RegisterScriptCallback("se_item_on_unregister",se_item_on_unregister)
-	RegisterScriptCallback("save_state",save_state)
-	RegisterScriptCallback("load_state",load_state)
 	
 	is_initialized = true
 	if dbg then printf_dbg("initialized") end
@@ -629,6 +627,10 @@ end
 
 function on_game_start()
 	RegisterScriptCallback("on_game_load",on_game_load)
+	if (get_check_option("offline_combat")) then
+		RegisterScriptCallback("save_state",save_state)
+		RegisterScriptCallback("load_state",load_state)
+	end
 end
 
 function option_on_accept(value)
