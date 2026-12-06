@@ -49,6 +49,7 @@ All notable changes to this project will be documented in this file.
 - Increased reputation for completing a bounty hunt peacefully from 20 to 100
 - Small refactoring of the NPC spawn code for Survival mode
 - Added fallout skip message after level change
+- Refactored `get_option` function in `axr_main_options.script`
 
 ### Fixes
 - Refactored the code of Fast Travel options
@@ -84,6 +85,7 @@ All notable changes to this project will be documented in this file.
 - Memoized time functions: `get_time_days`, `get_time_hours`, `get_time_minutes` and `get_time_factor`
 - Made `npc_on_update` callback sliced
 - Refactored debug mode of `sound_ambient.script`
+- Optimized `get_option` function in `axr_main_options.script`
 
 ### Framework
 - Added `se_obj_cache` class to work with a cached `se_obj`ects
