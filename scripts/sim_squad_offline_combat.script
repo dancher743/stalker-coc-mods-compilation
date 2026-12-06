@@ -143,55 +143,49 @@ local function calculate_squad_power(squad)
 end
 
 local function relocate_loot(is_killer_stalker, is_victim_stalker, killer_community, se_killer, se_victim)
-	if (is_killer_stalker and not is_victim_stalker and loot_mutant_communities[killer_community]) then
+	if (not is_killer_stalker or killer_community == community.zombied) then
+		return
+	end
+
+	if (not is_victim_stalker and loot_mutant_communities[killer_community] and loot_items[se_killer.id]) then
 		local killer_items = loot_items[se_killer.id]
-		if (killer_items) then
-			local t = {}
-			itms_manager.loot_mutant_se(se_victim:clsid(),t,se_killer)
-			for _,v in pairs(t) do
-				for _,id in ipairs(v) do
-					table.insert(killer_items, id)
-				end
+		local t = {}
+		itms_manager.loot_mutant_se(se_victim:clsid(),t,se_killer)
+		for _,v in pairs(t) do
+			for _,id in ipairs(v) do
+				table.insert(killer_items, id)
 			end
 		end
 		utils.se_obj_save_var(se_victim.id,STR_EMPTY,"looted",true)
 		return
 	end
-	
-	if (not is_killer_stalker or
-		killer_community == community.zombied or
-		not is_victim_stalker or
-		not loot_items[se_victim.id] or
-		not loot_items[se_killer.id])
-	then
+
+	if (not loot_items[se_victim.id] or not loot_items[se_killer.id]) then
 		return
 	end
-	
+
 	local victim_items = loot_items[se_victim.id]
-	
+
 	for i = #victim_items, 1, -1 do
 		local victim_item = get_se_obj(victim_items[i])
-		
-		if (victim_item and victim_item.parent_id == 65535) then
+
+		if (victim_item == nil or victim_item.parent_id == 0 or victim_item.parent_id == 65535) then
 			table.remove(victim_items, i)
-			victim_item = nil
-		end
-		
-		if (victim_item and victim_item.parent_id ~= 0 and victim_item.parent_id == se_victim.id) then
+		elseif (victim_item.parent_id == se_victim.id) then
 			table.remove(victim_items, i)
-			
-			local killer_item = alife():create(victim_item:section_name(), se_killer.position, 
-				se_killer.m_level_vertex_id, se_killer.m_game_vertex_id, se_killer.id)
 			local killer_items = loot_items[se_killer.id]
-			
-			if (killer_item and killer_items) then
+
+			if (killer_items) then
+				local killer_item = create_item_se(victim_item:section_name(), se_killer)
 				table.insert(killer_items, killer_item.id)
-				alife_release(victim_item)
 				-- if dbg then printf_dbg("loot relocated!") end
 			end
+
+			safe_release_manager.release(victim_item)
 		end
 	end
 	
+	loot_items[se_victim.id] = nil
 	utils.se_obj_save_var(se_victim.id,STR_EMPTY,"dont_spawn_loot",true)
 end
 
@@ -413,7 +407,8 @@ local function prepare_combats(squads)
 end
 
 local function is_item_valid(se_item)
-	if (se_item.parent_id == nil or se_item.parent_id == 65535) then
+	local parent_id = se_item.parent_id
+	if (parent_id == nil or parent_id == 0 or parent_id == 65535) then
 		return false
 	end
 	
@@ -423,6 +418,11 @@ local function is_item_valid(se_item)
 	end
 	
 	if (get_object_story_id(se_item.id) ~= nil) then
+		return false
+	end
+	
+	local se_parent = alife_object(parent_id)
+	if not (se_parent and IsStalker(se_parent)) then
 		return false
 	end
 	
@@ -571,6 +571,30 @@ local function fill_loot_items_table()
 	end
 end
 
+local function remove_loot_items_parent(parent_id)
+	if not (loot_items and loot_items[parent_id]) then
+		return
+	end
+
+	loot_items[parent_id] = nil
+end
+
+local function remove_loot_item(se_item)
+	local parent_id = se_item.parent_id
+	if not (loot_items and loot_items[parent_id]) then
+		return
+	end
+
+	local items = loot_items[se_item.parent_id]
+
+	for i = #items, 1, -1 do
+		if (items[i] == se_item.id) then
+			table.remove(items, i)
+			break
+		end
+	end
+end
+
 local function update()
 	if (combat_squads_table == nil) then
 		fill_combat_squads_table()
@@ -622,6 +646,36 @@ local function actor_on_update(_,delta)
 	end
 end
 
+local function se_obj_on_before_release(se_obj)
+	se_objs_cache[se_obj.id] = nil
+end
+
+local function se_npc_on_unregister(se_obj)
+    local id = se_obj.id
+
+	se_objs_cache[id] = nil
+	remove_loot_items_parent(id)
+
+    local commander_id = id
+    local smart_id = smart_combat_victims[commander_id]
+
+    if (smart_id) then
+        local counter = smart_combat_counters[smart_id]
+        
+        if (counter and counter >= 1) then
+            counter = counter - 1
+            smart_combat_counters[smart_id] = counter
+        end
+        
+        smart_combat_victims[commander_id] = nil
+    end
+end
+
+local function se_item_on_unregister(se_item)
+	remove_loot_item(se_item)
+	se_objs_cache[se_item.id] = nil
+end
+
 local function save_state(data)
 	if (not data.offline_combat) then
 		data.offline_combat = {}
@@ -656,6 +710,10 @@ local function initialize()
 	local ini = ini_file("ai_tweaks\\xr_corpse_detection.ltx")
 	loot_mutant_communities = alun_utils.collect_section(ini,"loot_mutant_communities",true)
 	RegisterScriptCallback("actor_on_update",actor_on_update)
+	RegisterScriptCallback("se_obj_on_before_release",se_obj_on_before_release)
+	RegisterScriptCallback("se_stalker_on_unregister",se_npc_on_unregister)
+	RegisterScriptCallback("se_monster_on_unregister",se_npc_on_unregister)
+	RegisterScriptCallback("se_item_on_unregister",se_item_on_unregister)
 	
 	is_initialized = true
 	if dbg then printf_dbg("initialized") end
@@ -671,6 +729,10 @@ local function finalize()
 	pop_last_killed_stalker_data()
 	
 	UnregisterScriptCallback("actor_on_update",actor_on_update)
+	UnregisterScriptCallback("se_obj_on_before_release",se_obj_on_before_release)
+	UnregisterScriptCallback("se_stalker_on_unregister",se_npc_on_unregister)
+	UnregisterScriptCallback("se_monster_on_unregister",se_npc_on_unregister)
+	UnregisterScriptCallback("se_item_on_unregister",se_item_on_unregister)
 	UnregisterScriptCallback("save_state",save_state)
 	UnregisterScriptCallback("load_state",load_state)
 	processed_squads = nil
@@ -692,35 +754,8 @@ local function actor_on_first_update()
 	UnregisterScriptCallback("actor_on_first_update",actor_on_first_update)
 end
 
-local function se_obj_on_before_release(se_obj)
-	local se_obj_id = se_obj.id
-	
-	if (se_objs_cache ~= nil) then
-		se_objs_cache[se_obj_id] = nil
-	end
-	
-	if (loot_items and loot_items[se_obj_id]) then
-		loot_items[se_obj_id] = nil
-	end
-	
-	local commander_id = se_obj_id
-	local smart_id = smart_combat_victims[commander_id]
-	
-	if (smart_id) then
-		local counter = smart_combat_counters[smart_id]
-		
-		if (counter and counter >= 1) then
-			counter = counter - 1
-			smart_combat_counters[smart_id] = counter
-		end
-		
-		smart_combat_victims[commander_id] = nil
-	end
-end
-
 function on_game_start()
 	RegisterScriptCallback("actor_on_first_update",actor_on_first_update)
-	RegisterScriptCallback("se_obj_on_before_release",se_obj_on_before_release)
 	RegisterScriptCallback("save_state",save_state)
 	RegisterScriptCallback("load_state",load_state)
 end

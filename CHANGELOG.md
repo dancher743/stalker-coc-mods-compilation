@@ -49,6 +49,7 @@ All notable changes to this project will be documented in this file.
 * Fixed fallout skip by level changing
 * Fixed the controller melee attack when hit by the player from a distance
 * Reverted distance calculation improvement of Offline Combats
+* Added a code to Offline Combats to exclude working with "ghost" objects
 
 ### Optimization
 * Memoized time functions: `get_time_days`, `get_time_hours`, `get_time_minutes` and `get_time_factor`
