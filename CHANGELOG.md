@@ -16,6 +16,7 @@ All notable changes to this project will be documented in this file.
 - The Artifact degradation feature has been fixed and refined
 - Added Tiss S12 weapon (special thanks to the OLR 3.0 mod for the idea!)
 - Added controller with zombies squad
+- Added Trapper's weapon to stashes
 
 ### Improvements
 - Added `1.25` as factor into population factors
