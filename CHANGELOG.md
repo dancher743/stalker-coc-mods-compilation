@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file.
 ### Features
 * Now Guide's job as a full-fledged job
 * Added "Show guide job message" option
+* Added Trapper's weapon to stashes
 
 ### Improvements
 * Added `1.25` as factor into population factors

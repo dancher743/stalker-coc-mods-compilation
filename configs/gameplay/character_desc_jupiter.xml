@@ -1386,8 +1386,6 @@
     <visual>actors\stalker_neutral\stalker_neutral_2_face_7</visual>
     <supplies>
         [spawn] \n
-        wpn_wincheaster1300_trapper \n
-        ammo_12x70_buck = 1 \n
         wpn_colt1911 \n
         ammo_11.43x23_fmj = 1 \n
 #include "gameplay\character_items_3.xml"
