@@ -3,8 +3,6 @@
 -- Author: Dancher
 --
 
-local group_id_getter = function(se_obj) return se_obj.group_id end
-
 function create()
 	return se_obj_cache()
 end

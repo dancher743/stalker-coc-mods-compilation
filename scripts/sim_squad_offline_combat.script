@@ -147,9 +147,10 @@ local function execute_kill(se_killer, se_victim, killer_squad, victim_squad)
 	local is_killer_stalker = killer_squad:is_stalker()
 	local is_victim_stalker = victim_squad:is_stalker()
 	local killer_community = killer_squad:get_squad_community()
+	local victim_community = victim_squad:get_squad_community()
 	
-	if (is_killer_stalker and is_victim_stalker) then
-		game_relations.drx_df_faction_npc_on_death(victim_squad:get_squad_community(), killer_community)
+	if (is_killer_stalker and is_victim_stalker and killer_community and victim_community) then
+		game_relations.drx_df_faction_npc_on_death(victim_community, killer_community)
 	end
 	
 	if (is_killer_stalker) then
@@ -385,8 +386,7 @@ local function update_queue()
 		return
 	end
 	
-	local combat = combats_queue[1]
-	table.remove(combats_queue, 1)
+	local combat = table.remove(combats_queue)
 	
 	local squads = combat[1]
 	local squad1_index = combat[2]
@@ -504,6 +504,10 @@ local function update()
 	end
 	
 	if (level_to_update == nil) then
+		if (#combats_queue > 0) then
+			return
+		end
+		
 		combat_squads_table = nil
 		combat_squads_level_ids_shuffled = nil
 		loot_items = nil
@@ -579,9 +583,7 @@ local function initialize()
 	actor_level_id = game_graph():vertex(alife():actor().m_game_vertex_id):level_id()
 	local ini = ini_file("ai_tweaks\\xr_corpse_detection.ltx")
 	loot_mutant_communities = alun_utils.collect_section(ini,"loot_mutant_communities",true)
-	if (se_obj_cache == nil) then
-        se_obj_cache = se_object_cache.create()
-    end
+	se_obj_cache = se_object_cache.create()
 	RegisterScriptCallback("actor_on_update",actor_on_update)
 	RegisterScriptCallback("se_obj_on_add_to_safe_release",se_obj_on_add_to_safe_release)
 	RegisterScriptCallback("se_stalker_on_unregister",se_npc_on_unregister)
@@ -615,7 +617,7 @@ local function finalize()
 	is_survival_mode = nil
 	actor_level_id = nil
 	loot_mutant_communities = nil
-	se_obj_cache:clear()
+	se_obj_cache = nil
 	
 	is_initialized = false
 	if dbg then printf_dbg("finalized") end
