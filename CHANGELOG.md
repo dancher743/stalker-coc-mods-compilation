@@ -52,6 +52,7 @@ All notable changes to this project will be documented in this file.
 - Added fallout skip message after level change
 - Refactored `get_option` function in `axr_main_options.script`
 - Removed fake Zulu's PKM model from the tower
+- Imporved the `prepare_combats` function code in `sim_squad_offline_combat.script`
 
 ### Fixes
 - Refactored the code of Fast Travel options
@@ -105,6 +106,7 @@ All notable changes to this project will be documented in this file.
 - Added `IsFood` function to `_g.script`
 - Added `game_timers.script` to provide savable in-game timers (from RMA Shadows Addon)
 - Added an index as a return value to `random_in_itable` function in `utils.script`
+- Added `reaching_target` method to `sim_squad_scripted` class in `sim_squad_scripted.script`
 
 ## [1.5.5] - 2026-10-26
 

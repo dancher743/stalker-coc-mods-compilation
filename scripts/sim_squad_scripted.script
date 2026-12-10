@@ -1435,3 +1435,7 @@ end
 function sim_squad_scripted:is_stalker()
 	return is_squad_monster[self.player_id] == nil
 end
+
+function sim_squad_scripted:reaching_target()
+	return self.current_action == 0 and self.current_target_id == nil
+end

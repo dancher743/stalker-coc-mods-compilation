@@ -267,15 +267,20 @@ local function prepare_combats(squads)
 	for i=1,squads_count do
 		local squad1 = squads[i]
 		
-		if (squad1 and not processed_squads[squad1.id]) then
+		if (squad1 and not processed_squads[squad1.id] and 
+			squad1:reaching_target() and 
+			is_on_actor_level(squad1) == false) 
+		then
+			local community1 = squad1:get_squad_community()
+			
 			for j=i+1,squads_count do
 				local squad2 = squads[j]
 				
 				if (squad2 and not processed_squads[squad2.id] and 
-					simulation_objects.is_on_the_same_level(squad1, squad2) and 
-					(is_on_actor_level(squad1) == false and is_on_actor_level(squad2) == false)) 
+					squad2:reaching_target() and 
+					is_on_actor_level(squad2) == false and 
+					simulation_objects.is_on_the_same_level(squad1, squad2)) 
 				then
-					local community1 = squad1:get_squad_community()
 					local community2 = squad2:get_squad_community()
 					local are_enemies = nil
 					
@@ -287,14 +292,11 @@ local function prepare_combats(squads)
 					end
 					
 					if (are_enemies) then
-						local can_combat = false
-
-						if (squad1.current_target_id == nil and squad2.current_target_id == nil and has_chance(map_combat_chance)) then
-							local squads_distance = squad2.position:distance_to_sqr(squad1.position)
-							can_combat = squads_distance >= map_combat_min_distance and squads_distance <= map_combat_max_distance
-						end
-
-						if (can_combat) then
+						local squads_distance = squad2.position:distance_to_sqr(squad1.position)
+						local are_in_combat_distance = squads_distance >= map_combat_min_distance and
+													   squads_distance <= map_combat_max_distance
+						
+						if (are_in_combat_distance and has_chance(map_combat_chance)) then
 							table.insert(combats_queue, {squads, i, j})
 							processed_squads[squad1.id] = true
 							processed_squads[squad2.id] = true
