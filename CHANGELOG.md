@@ -51,6 +51,7 @@ All notable changes to this project will be documented in this file.
 - Small refactoring of the NPC spawn code for Survival mode
 - Added fallout skip message after level change
 - Refactored `get_option` function in `axr_main_options.script`
+- Removed fake Zulu's PKM model from the tower
 
 ### Fixes
 - Refactored the code of Fast Travel options
@@ -82,6 +83,7 @@ All notable changes to this project will be documented in this file.
 - Fixed fallout skip by level changing
 - Fixed the controller melee attack when hit by the player from a distance
 - Fixed adding unique weapons to stashes
+- Fixed missing particles of the last antenna at the Radar
 
 ### Optimization
 - Memoized time functions: `get_time_days`, `get_time_hours`, `get_time_minutes` and `get_time_factor`
