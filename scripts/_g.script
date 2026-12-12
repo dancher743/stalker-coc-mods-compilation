@@ -2034,12 +2034,12 @@ function SkipFrame(functor)
 	AddUniqueCall(skip_frame_call)
 end
 
-function get_check_option(name)
-	return axr_main_options.get_check_option(name)
+function get_check_option(name, def_value)
+	return axr_main_options.get_check_option(name, def_value)
 end
 
-function get_list_option(name, opt_subtype)
-	return axr_main_options.get_list_option(name, opt_subtype)
+function get_list_option(name, opt_subtype, def_value)
+	return axr_main_options.get_list_option(name, opt_subtype, def_value)
 end
 
 function has_chance(chance)

@@ -576,10 +576,8 @@ local function initialize()
 	end
 	
 	processed_squads = {}
-	local option_value = get_list_option("offline_combat_chance", STR_NUMBER)
-	map_combat_chance = option_value == -1 and 20 or option_value
-	option_value = get_list_option("offline_combat_amount", STR_NUMBER)
-	combats_per_level = option_value == -1 and 3 or option_value
+	map_combat_chance = get_list_option("offline_combat_chance", STR_NUMBER, 20)
+	combats_per_level = get_list_option("offline_combat_amount", STR_NUMBER, 3)
 	combats_queue = {}
 	update_timer = 1000
 	update_queue_timer = 0
