@@ -86,6 +86,7 @@ All notable changes to this project will be documented in this file.
 - Fixed the controller melee attack when hit by the player from a distance
 - Fixed adding unique weapons to stashes
 - Fixed missing particles of the last antenna at the Radar
+- Fixed incorrect usage of the `r_value` function with numeric values
 
 ### Optimization
 - Memoized time functions: `get_time_days`, `get_time_hours`, `get_time_minutes` and `get_time_factor`
