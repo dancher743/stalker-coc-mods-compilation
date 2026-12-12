@@ -730,7 +730,7 @@ function drx_df_faction_npc_on_death( killed_faction, killer_faction )
 	end
 	
 	-- Base value for relation change:
-	local max_value = (axr_main.config:r_value(MM_OPTIONS,"dynamic_relations_factor",5) or 100)
+	local max_value = axr_main.config:r_value(MM_OPTIONS,"dynamic_relations_factor",2,100)
 	--printf("Max value:"..tostring(max_value))
 
 	-- If killed NPC was enemy of facton, raise goodwill toward killer faction:

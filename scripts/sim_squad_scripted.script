@@ -26,7 +26,7 @@ do -- to localize below
 end
 
 local function get_stay_point_time()
-	local hours = axr_main.config:r_value(MM_OPTIONS,STAY_POINT_HOURS_OPTION_NAME,3) or STAY_POINT_HOURS_DEFAULT
+	local hours = axr_main.config:r_value(MM_OPTIONS, STAY_POINT_HOURS_OPTION_NAME, 2, STAY_POINT_HOURS_DEFAULT)
 	return hours*60*60
 end
 

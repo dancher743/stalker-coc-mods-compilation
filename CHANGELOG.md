@@ -54,6 +54,7 @@ All notable changes to this project will be documented in this file.
 * Reverted distance calculation improvement of Offline Combats
 * Added a code to Offline Combats to exclude working with "ghost" objects
 * Fixed adding unique weapons to stashes
+* Fixed incorrect usage of the `r_value` function with numeric values
 
 ### Optimization
 * Memoized time functions: `get_time_days`, `get_time_hours`, `get_time_minutes` and `get_time_factor`
