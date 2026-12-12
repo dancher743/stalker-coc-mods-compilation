@@ -2038,6 +2038,10 @@ function get_check_option(name)
 	return axr_main_options.get_check_option(name)
 end
 
+function get_list_option(name, opt_subtype)
+	return axr_main_options.get_list_option(name, opt_subtype)
+end
+
 function has_chance(chance)
 	return math.random(100) <= chance
 end

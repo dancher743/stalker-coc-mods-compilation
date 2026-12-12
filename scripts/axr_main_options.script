@@ -235,7 +235,13 @@ function opt_menu_on_init(menu)
 		
 		if (not IsEocMode()) then
 			menu.gameplay_options["offline_combat"] = {default=true, debug_only=false, typ="check", on_accept=function(handler,optMgr,ctrl)
-				sim_squad_offline_combat.option_on_accept(ctrl:GetCheck())
+				sim_squad_offline_combat.option_on_accept(0, ctrl:GetCheck())
+			end}
+			menu.gameplay_options["offline_combat_amount"] = {default=3, debug_only=false, typ="list", list={1,2,3,4,5,6}, on_accept=function(handler,optMgr,ctrl)
+				sim_squad_offline_combat.option_on_accept(1, tonumber(ctrl:GetText()))
+			end}
+			menu.gameplay_options["offline_combat_chance"] = {default=20, debug_only=false, typ="list", list={10,15,20,25,33,50,100}, on_accept=function(handler,optMgr,ctrl)
+				sim_squad_offline_combat.option_on_accept(2, tonumber(ctrl:GetText()))
 			end}
 		end
 
@@ -351,7 +357,11 @@ local check_option_name_cache = {}
 local list_option_type = "list"
 
 function get_check_option(name)
-	return get_option(name, check_option_type, nil)
+	return get_option(name, check_option_type)
+end
+
+function get_list_option(name, opt_subtype)
+	return get_option(name, list_option_type, opt_subtype)
 end
 
 function get_option(name, opt_type, opt_subtype)

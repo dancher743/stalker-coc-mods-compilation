@@ -591,6 +591,12 @@
 	<string id="ui_mm_offline_combat">
 		<text>Offline combats</text>
 	</string>
+	<string id="ui_mm_offline_combat_amount">
+		<text>Offline combats: amount</text>
+	</string>
+	<string id="ui_mm_offline_combat_chance">
+		<text>Offline combats: chance</text>
+	</string>
 	<string id="ui_mm_companions_tasks">
 		<text>Companions tasks</text>
 	</string>

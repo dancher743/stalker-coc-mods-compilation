@@ -17,6 +17,7 @@ All notable changes to this project will be documented in this file.
 - Added Tiss S12 weapon (special thanks to the OLR 3.0 mod for the idea!)
 - Added controller with zombies squad
 - Added Trapper's weapon to stashes
+- Added amount and chance options to Offline Combat feature
 
 ### Improvements
 - Added `1.25` as factor into population factors
@@ -107,6 +108,7 @@ All notable changes to this project will be documented in this file.
 - Added `game_timers.script` to provide savable in-game timers (from RMA Shadows Addon)
 - Added an index as a return value to `random_in_itable` function in `utils.script`
 - Added `reaching_target` method to `sim_squad_scripted` class in `sim_squad_scripted.script`
+- Added `get_list_option` function to `axr_main_options.script` and `_g.script` (as an alias)
 
 ## [1.5.5] - 2026-10-26
 

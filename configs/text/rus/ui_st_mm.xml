@@ -592,7 +592,13 @@
 		<text>Метки смертей</text>
 	</string>
 	<string id="ui_mm_offline_combat">
-		<text>Бои отрядов в оффлайне</text>
+		<text>Оффлайн бои</text>
+	</string>
+	<string id="ui_mm_offline_combat_amount">
+		<text>Оффлайн бои: кол-во</text>
+	</string>
+	<string id="ui_mm_offline_combat_chance">
+		<text>Оффлайн бои: шанс</text>
 	</string>
 	<string id="ui_mm_companions_tasks">
 		<text>Задания от напарников</text>

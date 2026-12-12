@@ -6,8 +6,6 @@
 
 local dbg = DEV_DEBUG
 
-local combats_per_level = 5
-local map_combat_chance = 20
 local map_combat_min_distance = 10*10
 local map_combat_max_distance = 50*50
 local map_combat_avoid_chance = 20
@@ -53,6 +51,8 @@ local loot_items
 local loot_mutant_communities
 local update_timer
 local update_queue_timer
+local map_combat_chance
+local combats_per_level
 local combat_squads_table
 local combat_squads_level_ids_shuffled
 local processed_squads
@@ -576,6 +576,10 @@ local function initialize()
 	end
 	
 	processed_squads = {}
+	local option_value = get_list_option("offline_combat_chance", STR_NUMBER)
+	map_combat_chance = option_value == -1 and 20 or option_value
+	option_value = get_list_option("offline_combat_amount", STR_NUMBER)
+	combats_per_level = option_value == -1 and 3 or option_value
 	combats_queue = {}
 	update_timer = 1000
 	update_queue_timer = 0
@@ -599,6 +603,8 @@ local function finalize()
 		return
 	end
 	
+	map_combat_chance = 20
+	combats_per_level = 3
 	combat_squads_table = nil
 	loot_items = nil
 	pop_last_killed_stalker_data()
@@ -637,11 +643,17 @@ function on_game_start()
 	end
 end
 
-function option_on_accept(value)
-	if (value) then
-		initialize()
-	else
-		finalize()
+function option_on_accept(type, value)
+	if (type == 0) then
+		if (value) then
+			initialize()
+		else
+			finalize()
+		end
+	elseif (type == 1) then
+		combats_per_level = value
+	elseif (type == 2) then
+		map_combat_chance = value
 	end
 end
 
