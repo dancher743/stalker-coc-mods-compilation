@@ -269,10 +269,10 @@ function WeatherManager:change_period()
 		if (self.pre_blowout_period == false) then
 			self.pre_blowout_period = true
 			self.period_prev = self.period
+			self.period = self:get_period_with_prob("global_pre_blowout")
 			self.period_next = self:get_next_period(self.period)
 			self.subperiod_prev = self.subperiod
-			self.subperiod = self:get_subperiod(self.period)
-			self.period = self:get_period_with_prob("global_pre_blowout")
+			self.subperiod = nil
 			self:reset_last_period_change_date()
 			self.transition_period = true
 		end
@@ -287,7 +287,7 @@ function WeatherManager:change_period()
 			self.period = (self.pre_blowout_period and "storm") or self:get_period_with_prob("global_pre_fallout")
 			self.period_next = self:get_next_period(self.period)
 			self.subperiod_prev = self.subperiod
-			self.subperiod = self:get_subperiod(self.period)
+			self.subperiod = nil
 			self:reset_last_period_change_date()
 			self.transition_period = true
 		end
@@ -553,7 +553,7 @@ function WeatherManager:get_period_with_prob(section)
 	end
 	
 	local sum = 0
-	for period,prob in pairs(periods) do
+	for period, prob in pairs(periods) do
 		local num_prob = tonumber(prob)
 		if (num_prob) then
 			periods[period] = num_prob
