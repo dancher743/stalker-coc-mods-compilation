@@ -33,6 +33,7 @@ All notable changes to this project will be documented in this file.
 * Added fallout skip message after level change
 * Refactored `get_option` function in `axr_main_options.script`
 * Imporved a code of `sim_squad_offline_combat.script`
+* Refactored `WeatherManager:get_period_with_prob` method
 
 ### Fixes
 * Refactored the code of Fast Travel options
