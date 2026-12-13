@@ -55,6 +55,7 @@ All notable changes to this project will be documented in this file.
 - Refactored `get_option` function in `axr_main_options.script`
 - Removed fake Zulu's PKM model from the tower
 - Imporved a code of `sim_squad_offline_combat.script`
+- Refactored `WeatherManager:get_period_with_prob` method
 
 ### Fixes
 - Refactored the code of Fast Travel options
