@@ -133,7 +133,7 @@
 		<text>Плотность травы</text>
 	</string>
     <string id="ui_mm_detail_radius">
-	    <text>Дальность отрисовки травы</text>
+	    <text>Дальность травы</text>
     </string>
 	<string id="ui_mm_difficulty">
 		<text>Сложность</text>

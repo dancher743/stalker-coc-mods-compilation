@@ -18,6 +18,7 @@ All notable changes to this project will be documented in this file.
 - Added controller with zombies squad
 - Added Trapper's weapon to stashes
 - Added amount and chance options to Offline Combat feature
+- Restored grass densitiy and grass distance options
 
 ### Improvements
 - Added `1.25` as factor into population factors

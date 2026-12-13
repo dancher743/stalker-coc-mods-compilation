@@ -130,10 +130,10 @@
 		<text>Do you really want to delete this file?</text>
 	</string>
 	<string id="ui_mm_detail_density">
-		<text>Grass detail density</text>
+		<text>Grass density</text>
 	</string>
     <string id="ui_mm_detail_radius">
-	    <text>Grass rendering distance</text>
+	    <text>Grass distance</text>
     </string>
 	<string id="ui_mm_difficulty">
 		<text>Difficulty</text>
