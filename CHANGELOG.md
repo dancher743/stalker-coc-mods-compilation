@@ -55,6 +55,7 @@ All notable changes to this project will be documented in this file.
 * Added a code to Offline Combats to exclude working with "ghost" objects
 * Fixed adding unique weapons to stashes
 * Fixed incorrect usage of the `r_value` function with numeric values
+* Added tasks check to `update_queue` function in `sim_squad_offline_combat.script`
 
 ### Optimization
 * Memoized time functions: `get_time_days`, `get_time_hours`, `get_time_minutes` and `get_time_factor`

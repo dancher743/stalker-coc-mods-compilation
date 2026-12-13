@@ -436,8 +436,6 @@ local function is_squad_valid(squad)
 		return false
 	end
 	
-	local task_info = task_manager.get_task_manager().task_info
-	
 	for k in squad:squad_members() do
 		if (axr_task_manager.bounties_by_id) then
 			for _,npc_id in pairs(axr_task_manager.bounties_by_id) do
@@ -452,6 +450,8 @@ local function is_squad_valid(squad)
 		if (se_obj == nil or se_obj.group_id == 65535) then
 			return false
 		end
+		
+		local task_info = task_manager.get_task_manager().task_info
 		
 		for _,task in pairs(task_info) do
 			local giver_id = task.task_giver_id
@@ -482,9 +482,23 @@ local function update_queue()
 	local squad1 = squads[squad1_index]
 	local squad2 = squads[squad2_index]
 	
-	if (squad1 == nil or squad2 == nil or 
-		squad1:alive() == false or squad2:alive() == false or 
-		squad1.online or squad2.online) then
+	if (squad1 == nil or squad2 == nil or squad1.online or squad2.online) then
+		return
+	end
+	
+	local are_squads_valid = true
+	
+	if (is_squad_valid(squad1) == false) then
+		are_squads_valid = false
+		squads[squad1_index] = nil
+	end
+	
+	if (is_squad_valid(squad2) == false) then
+		are_squads_valid = false
+		squads[squad2_index] = nil
+	end
+	
+	if (are_squads_valid == false) then
 		return
 	end
 	
