@@ -88,7 +88,7 @@ function WeatherManager:__init()
 	self.period=self:get_next_period(default_period)
 	self.period_next=self:get_next_period(self.period)
 	self.subperiod_prev=nil
-	self.subperiod=self:get_subperiod(self.period)
+	self.subperiod=nil
 	self.transition_period=false
 	self.pre_blowout_period=false
 	self.pre_fallout_period=false
@@ -546,7 +546,7 @@ function WeatherManager:get_periods(section)
 end
 
 function WeatherManager:get_period_with_prob(section)
-	local periods = alun_utils.parse_ini_section_to_array(self.graphs_ini,section)
+	local periods = alun_utils.parse_ini_section_to_array(self.graphs_ini, section)
 	
 	if not (periods) then
 		return nil
@@ -565,7 +565,7 @@ function WeatherManager:get_period_with_prob(section)
 	
 	local rnd=(math.random(1,100)/100)*sum
 	local next_period
-	for period,prob in pairs(periods) do
+	for period, prob in pairs(periods) do
 		next_period=period
 		rnd=rnd-prob
 		if (rnd<=0) then
