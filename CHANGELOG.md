@@ -56,6 +56,7 @@ All notable changes to this project will be documented in this file.
 - Removed fake Zulu's PKM model from the tower
 - Imporved a code of `sim_squad_offline_combat.script`
 - Refactored `WeatherManager:get_period_with_prob` method
+- Extended values of the Squad migration option
 
 ### Fixes
 - Refactored the code of Fast Travel options
