@@ -300,7 +300,12 @@ function WeatherManager:change_period()
 		self.period = self.period_next
 		self.period_next = self:get_next_period(self.period)
 		self.subperiod_prev = self.subperiod
-		self.subperiod = self:get_subperiod(self.period)
+		local dont_change_subperiod_at_night = level.get_time_hours() < 8 -- Dancher: to prevent mismatch between default and subperiod night skyboxes
+		if (dont_change_subperiod_at_night) then
+			self.subperiod = self.subperiod_prev
+		else
+			self.subperiod = self:get_subperiod(self.period)
+		end
 		self:reset_last_period_change_date()
 		self.transition_period = true
 	end
