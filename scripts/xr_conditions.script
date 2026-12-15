@@ -98,7 +98,7 @@ function drx_sl_validate_assault_local_task( actor, npc, p )
 	-- Build list of mutual enemy factions:
 	local enemy_faction_list = {}
 	for i = 1, #factions_list do
-		if ( (game_relations.is_factions_enemies( factions_list[i], p[4] )) and (relation_registry.community_relation( factions_list[i], alife( ):actor( ):community( ) ) <= -1000) ) then
+		if ( game_relations.is_factions_enemies( factions_list[i], task_giver_faction[1] ) ) then
 			table.insert( enemy_faction_list, factions_list[i] )
 		end
 	end
@@ -205,7 +205,7 @@ function drx_sl_validate_assault_remote_task( actor, npc, p )
 	-- Build list of mutual enemy factions:
 	local enemy_faction_list = {}
 	for i = 1, #factions_list do
-		if ( (game_relations.is_factions_enemies( factions_list[i], p[4] )) and (relation_registry.community_relation( factions_list[i], alife( ):actor( ):community( ) ) <= -1000) ) then
+		if ( game_relations.is_factions_enemies( factions_list[i], task_giver_faction[1] ) ) then
 			table.insert( enemy_faction_list, factions_list[i] )
 		end
 	end

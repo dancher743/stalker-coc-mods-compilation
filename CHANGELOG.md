@@ -94,6 +94,7 @@ All notable changes to this project will be documented in this file.
 - Added tasks check to `update_queue` function in `sim_squad_offline_combat.script`
 - Fixed incorrect pre cataclysm weather
 - Fixed night skybox mismatch between default and subperiod weather
+- Fixed a conflict between the actor's disguise comminity and assault task status checks
 
 ### Optimization
 - Memoized time functions: `get_time_days`, `get_time_hours`, `get_time_minutes` and `get_time_factor`
