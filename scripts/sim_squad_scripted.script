@@ -6,8 +6,7 @@
 
 -- Current Action: 0 - Reach Target | 1 - Stay Point
 
-local STAY_POINT_HOURS_DEFAULT = 24
-local STAY_POINT_HOURS_OPTION_NAME = "squad_stay_point_hours"
+local STAY_POINT_HOURS_TABLE = { 3, 6, 12, 24, 36, 48 }
 local STALKERS_ON_MAP_OPTION_NAME = "show_stalkers_on_map"
 local MONSTERS_ON_MAP_OPTION_NAME = "show_monsters_on_map"
 local GUIDE_JOB_ON_MAP_OPTION_NAME = "show_guide_job_on_map"
@@ -26,7 +25,7 @@ do -- to localize below
 end
 
 local function get_stay_point_time()
-	local hours = axr_main.config:r_value(MM_OPTIONS, STAY_POINT_HOURS_OPTION_NAME, 2, STAY_POINT_HOURS_DEFAULT)
+	local hours = utils.pick(STAY_POINT_HOURS_TABLE)
 	return hours*60*60
 end
 

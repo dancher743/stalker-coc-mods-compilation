@@ -138,8 +138,6 @@ function opt_menu_on_init(menu)
 	
 	menu.gameplay_options["show_no_talk_leader"] = {default=true, 	debug_only=false, 	typ="check"}
 	
-	menu.gameplay_options["squad_stay_point_hours"] = {default=24, debug_only=false, typ="list", list={3,6,12,24,36,48,60,72}}
-	
 	menu.gameplay_options["mutant_dead_spots"] = {default=true, debug_only=false, typ="check", on_accept=
 		function(handler,optMgr,ctrl)
 			mutant_dead_spots.check_option_on_accept(ctrl:GetCheck())
@@ -240,7 +238,7 @@ function opt_menu_on_init(menu)
 			menu.gameplay_options["offline_combat_amount"] = {default=3, debug_only=false, typ="list", list={1,2,3,4,5,6}, on_accept=function(handler,optMgr,ctrl)
 				sim_squad_offline_combat.option_on_accept(1, tonumber(ctrl:GetText()))
 			end}
-			menu.gameplay_options["offline_combat_chance"] = {default=20, debug_only=false, typ="list", list={10,15,20,25,33,50,100}, on_accept=function(handler,optMgr,ctrl)
+			menu.gameplay_options["offline_combat_chance"] = {default=33, debug_only=false, typ="list", list={10,15,20,25,33,50,100}, on_accept=function(handler,optMgr,ctrl)
 				sim_squad_offline_combat.option_on_accept(2, tonumber(ctrl:GetText()))
 			end}
 		end

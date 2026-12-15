@@ -7,7 +7,7 @@
 local dbg = DEV_DEBUG
 
 local map_combat_min_distance = 10*10
-local map_combat_max_distance = 50*50
+local map_combat_max_distance = 100*100
 local map_combat_avoid_chance = 20
 local power_handicap_chance = 25
 local power_handicap_multipliers = { 1, 1.5, 2, 3 }
@@ -590,7 +590,7 @@ local function initialize()
 	end
 	
 	processed_squads = {}
-	map_combat_chance = get_list_option("offline_combat_chance", STR_NUMBER, 20)
+	map_combat_chance = get_list_option("offline_combat_chance", STR_NUMBER, 33)
 	combats_per_level = get_list_option("offline_combat_amount", STR_NUMBER, 3)
 	combats_queue = {}
 	update_timer = 1000
@@ -615,7 +615,7 @@ local function finalize()
 		return
 	end
 	
-	map_combat_chance = 20
+	map_combat_chance = 33
 	combats_per_level = 3
 	combat_squads_table = nil
 	loot_items = nil
