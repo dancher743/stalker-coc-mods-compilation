@@ -98,17 +98,8 @@ function drx_sl_validate_assault_local_task( actor, npc, p )
 	-- Build list of mutual enemy factions:
 	local enemy_faction_list = {}
 	for i = 1, #factions_list do
-		if ( game_relations.is_factions_enemies( factions_list[i], task_giver_faction[1] ) ) then
+		if ( game_relations.is_factions_enemies( factions_list[i], p[4] ) ) then
 			table.insert( enemy_faction_list, factions_list[i] )
-		end
-	end
-
-	-- If no mutual enemies found then build list of NPC enemies:
-	if ( #enemy_faction_list < 1 ) then
-		for j = 1, #factions_list do
-			if ( game_relations.is_factions_enemies( factions_list[j], p[4] ) ) then
-				table.insert( enemy_faction_list, factions_list[j] )
-			end
 		end
 	end
 
@@ -205,17 +196,8 @@ function drx_sl_validate_assault_remote_task( actor, npc, p )
 	-- Build list of mutual enemy factions:
 	local enemy_faction_list = {}
 	for i = 1, #factions_list do
-		if ( game_relations.is_factions_enemies( factions_list[i], task_giver_faction[1] ) ) then
+		if ( game_relations.is_factions_enemies( factions_list[i], p[4] ) ) then
 			table.insert( enemy_faction_list, factions_list[i] )
-		end
-	end
-
-	-- If no mutual enemies found then build list of NPC enemies:
-	if ( #enemy_faction_list < 1 ) then
-		for j = 1, #factions_list do
-			if ( game_relations.is_factions_enemies( factions_list[j], p[4] ) ) then
-				table.insert( enemy_faction_list, factions_list[j] )
-			end
 		end
 	end
 
