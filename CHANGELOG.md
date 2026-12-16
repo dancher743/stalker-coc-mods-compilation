@@ -20,6 +20,7 @@ All notable changes to this project will be documented in this file.
 - Added amount and chance options to Offline Combat feature
 - Restored grass densitiy and grass distance options
 - Reworked squad migration
+- Restored unique names for Ecologist NPCs
 
 ### Improvements
 - Added `1.25` as factor into population factors
