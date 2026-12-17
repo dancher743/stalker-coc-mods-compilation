@@ -7,7 +7,7 @@ uniform float4 weight[2];
 // Optimized 11-tap separable gauss filter (reduced from 15 taps)
 float4 main(p_filter I) : SV_Target
 {
-	// Central
+	// Central sample
 	float4 accum1 = weight[1].w * s_bloom.Sample(smp_rtlinear, I.Tex0);
 	float4 accum2 = 0;
 
@@ -27,6 +27,6 @@ float4 main(p_filter I) : SV_Target
 	accum1 += weight[1].x * s_bloom.Sample(smp_rtlinear, I.Tex5.xy);
 	accum2 += weight[1].x * s_bloom.Sample(smp_rtlinear, I.Tex5.wz);
 
-	// Компенсация ~3% потерянного веса крайних тапов (Tex6, Tex7)
+	// Compensate ~3% lost weight from dropped outer taps (Tex6, Tex7)
 	return (accum1 + accum2) * 1.03;
 }

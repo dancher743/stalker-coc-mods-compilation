@@ -19,7 +19,7 @@ uniform float4 weight[2];
 // Optimized 11-tap separable gauss filter (reduced from 15 taps)
 float4 main(v2p I) : COLOR
 {
-	// Central
+	// Central sample
 	float4 accum1 = weight[1].w * tex2D(s_bloom, I.tc0);
 	float4 accum2 = 0;
 
@@ -39,6 +39,6 @@ float4 main(v2p I) : COLOR
 	accum1 += weight[1].x * tex2D(s_bloom, I.tc5.xy);
 	accum2 += weight[1].x * tex2D(s_bloom, I.tc5.wz);
 
-	// Компенсация ~3% потерянного веса крайних тапов (tc6, tc7)
+	// Compensate ~3% lost weight from dropped outer taps (tc6, tc7)
 	return (accum1 + accum2) * 1.03;
 }
