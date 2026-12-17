@@ -114,6 +114,7 @@ All notable changes to this project will be documented in this file.
 - Optimized `get_option` function in `axr_main_options.script`
 - Optimized detail distance calculations by removing unnecessary square root operations
 - Optimized water reflection and Fresnel calculations
+- Optimized rain normal rendering by skipping unnecessary texture samples
 
 ### Framework
 - Added `se_obj_cache` class to work with a cached `se_obj`ects

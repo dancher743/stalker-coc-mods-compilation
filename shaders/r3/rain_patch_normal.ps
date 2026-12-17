@@ -12,12 +12,11 @@ float4	WorldX;	//	Float3
 float4	WorldZ;	//	Float3	
 
 
-float3	GetNVNMap( Texture3D s_texture, float2 tc, float time)
+float3	GetNVNMap( Texture3D s_texture, float3 tc, float3 tcDDX, float3 tcDDY)
 {
-	//	Unpack NVidia normal map
-//	float4 water = s_water.SampleLevel( smp_linear, float3(tc, time), 0 ) - 0.5;
-//	float4 water = s_water.Sample( smp_linear, float3(tc, time)) - 0.5;
-	float4 water = s_texture.SampleBias( smp_base, float3(tc, time), -3.) - 0.5;
+	//	Unpack NVidia normal map.
+	// Scale gradients by 2^-3 to preserve the original SampleBias(..., -3) LOD.
+	float4 water = s_texture.SampleGrad( smp_base, tc, tcDDX * 0.125, tcDDY * 0.125 ) - 0.5;
 
 	//	Swizzle
 	water.xyz = water.wyz;
@@ -32,11 +31,10 @@ float3	GetNVNMap( Texture3D s_texture, float2 tc, float time)
 }
 
 
-float3	GetWaterNMap( Texture2D s_texture, float2 tc)
+float3	GetWaterNMap( Texture2D s_texture, float2 tc, float2 tcDDX, float2 tcDDY)
 {
-	//	Unpack normal map
-//	float4 water = s_texture.SampleLevel( smp_base, float3(tc, time), 0 );
-	float4 water = s_texture.Sample( smp_base, tc);
+	//	Unpack normal map using gradients computed before dynamic branching.
+	float4 water = s_texture.SampleGrad( smp_base, tc, tcDDX, tcDDY );
 	water.xyz = (water.xzy-0.5)*2;
 
 //	water.xyz *= 3;
@@ -109,39 +107,47 @@ float4 main ( float2 tc : TEXCOORD0, float2 tcJ : TEXCOORD1 ) : SV_Target
 	s *= saturate(fIsUp*10+(10*0.5)+0.5);
 	fIsUp = max(0, fIsUp);
 
-	float fIsX = WorldN.x;
-	float fIsZ = WorldN.z;
-
-	float3 waterSplash = GetNVNMap( s_water, WorldP.xz, timers.x*3.0 );
-//	float3 waterFallX = GetWaterNMap( s_waterFall, float2(WorldP.x, WorldP.y-timers.x), 0.5 );
-//	float3 waterFallZ = GetWaterNMap( s_waterFall, float2(WorldP.z, WorldP.y-timers.x), 0.5 );
-
-	float3 tc1 = WorldP / 2;
-
-	float fAngleFactor = 1 - fIsUp;
-
-	fAngleFactor = 0.1*ceil(10*fAngleFactor);
-
-	//	Just slow down effect.
-//	fAngleFactor *= 0.25;
-	fAngleFactor *= 0.30;
-//	fAngleFactor *= 1.3;
-
-	float3 waterFallX = GetWaterNMap( s_waterFall, float2(tc1.z, tc1.y+timers.x*fAngleFactor) );
-	float3 waterFallZ = GetWaterNMap( s_waterFall, float2(tc1.x, tc1.y+timers.x*fAngleFactor) );
-
-	
 //	float WeaponAttenuation = smoothstep( 1.0, 1.1, length( _P.xyz ));
 	float WeaponAttenuation = smoothstep( 0.8, 0.9, length( _P.xyz ));
 	float ApplyNormalCoeff = s * WeaponAttenuation;
+	float3 water = 0;
 
-	float3 water = waterSplash*(fIsUp*ApplyNormalCoeff);
+	// Calculate texture gradients outside dynamic flow control.
+	// The rain texture samples can then safely use SampleGrad inside [branch].
+	float3 waterSplashTC = float3( WorldP.xz, timers.x*3.0 );
+	float3 waterSplashDDX = ddx( waterSplashTC );
+	float3 waterSplashDDY = ddy( waterSplashTC );
 
-	water += waterFallX.yxz*(abs(fIsX)*ApplyNormalCoeff);
-	water += waterFallZ.zxy*(abs(fIsZ)*ApplyNormalCoeff);
+	float fIsX = WorldN.x;
+	float fIsZ = WorldN.z;
+	float3 tc1 = WorldP / 2;
 
-	//	Translate NM to view space
-	water.xyz = mul( m_V, water.xyz );
+	float fAngleFactor = 1 - fIsUp;
+	fAngleFactor = 0.1*ceil(10*fAngleFactor);
+	fAngleFactor *= 0.30;
+
+	float2 waterFallXTC = float2( tc1.z, tc1.y+timers.x*fAngleFactor );
+	float2 waterFallXDDX = ddx( waterFallXTC );
+	float2 waterFallXDDY = ddy( waterFallXTC );
+	float2 waterFallZTC = float2( tc1.x, tc1.y+timers.x*fAngleFactor );
+	float2 waterFallZDDX = ddx( waterFallZTC );
+	float2 waterFallZDDY = ddy( waterFallZTC );
+
+	// Skip normal-map lookups when rain has no effect on this pixel.
+	[branch]
+	if (ApplyNormalCoeff != 0.0)
+	{
+		float3 waterSplash = GetNVNMap( s_water, waterSplashTC, waterSplashDDX, waterSplashDDY );
+		float3 waterFallX = GetWaterNMap( s_waterFall, waterFallXTC, waterFallXDDX, waterFallXDDY );
+		float3 waterFallZ = GetWaterNMap( s_waterFall, waterFallZTC, waterFallZDDX, waterFallZDDY );
+
+		water = waterSplash*(fIsUp*ApplyNormalCoeff);
+		water += waterFallX.yxz*(abs(fIsX)*ApplyNormalCoeff);
+		water += waterFallZ.zxy*(abs(fIsZ)*ApplyNormalCoeff);
+
+		// Translate normal map to view space.
+		water = mul( m_V, water );
+	}
 	
 	//return float4(water.xyz,1); // holger
 
