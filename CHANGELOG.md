@@ -63,6 +63,8 @@ All notable changes to this project will be documented in this file.
 - Removed unused waterfall texture calculations from the R3 rain patch shader
 - Removed redundant calculations from water distortion shaders
 - Removed unused normal unpacking from the water distortion vertex shader
+- Removed unused wind calculations from static tree vertex shaders.
+- Removed unused wave and wind uniforms from static tree shader variants.
 
 ### Fixes
 - Refactored the code of Fast Travel options
