@@ -61,6 +61,8 @@ All notable changes to this project will be documented in this file.
 - Extended values of the Squad migration option
 - Balanced stashes renewing
 - Removed unused waterfall texture calculations from the R3 rain patch shader
+- Removed redundant calculations from water distortion shaders
+- Removed unused normal unpacking from the water distortion vertex shader
 
 ### Fixes
 - Refactored the code of Fast Travel options
@@ -101,6 +103,7 @@ All notable changes to this project will be documented in this file.
 - Fixed incorrect `time_min` string in `renewing` section in `coc_treasure_manager.ltx`
 - Fixed missing texture references in the R1 water shader
 - Fixed steep parallax calculations in R2/R3 to prevent invalid smoothstep ranges and division by zero
+- Fixed incorrect water reflection factor calculations in R2/R3
 
 ### Optimization
 - Memoized time functions: `get_time_days`, `get_time_hours`, `get_time_minutes` and `get_time_factor`
@@ -108,6 +111,7 @@ All notable changes to this project will be documented in this file.
 - Refactored debug mode of `sound_ambient.script`
 - Optimized `get_option` function in `axr_main_options.script`
 - Optimized detail distance calculations by removing unnecessary square root operations
+- Optimized water reflection and Fresnel calculations
 
 ### Framework
 - Added `se_obj_cache` class to work with a cached `se_obj`ects

@@ -20,9 +20,6 @@ half4   main_ps_1_1  ( v2p I )  : COLOR
 	half3	color		= lerp    (refl, t_base,t_base.a);
 	half3	final		= color*I.c0*2  ;
 
-	half	alpha_shift	= saturate(.5-I.c0.a);
-	half	alpha_add	= alpha_shift*alpha_shift;
-	half	alpha		= t_base.a;
 	// out
   return  half4   (final,   t_base.a );  //t_base.a + (1-I.c0.a));  //half4  (final, t_base.a );
 }

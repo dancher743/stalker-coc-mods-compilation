@@ -15,12 +15,15 @@ float2	watermove_tc	(float2 base, float2 P, float amp)	{
 		return	(base + amp*float2(du,dv));
 }
 
-float3	waterrefl	(out float amount, float3 P, float3 N)	{
-	float3 	v2point	= normalize	(P-eye_position);
-	float3	vreflect= reflect	(v2point, N);
-	float 	fresnel	= (.5f + .5f*dot(vreflect,v2point));
-			amount	= 0 - fresnel*fresnel;			// 0=full env, 1=no env
-	return	vreflect;
+float3 waterrefl (out float amount, float3 P, float3 N) {
+    // The view direction is normalized, so the reflection's Fresnel term can
+    // be calculated from N dot V without a second dot(reflect(V, N), V).
+    float3 viewDir = normalize(P - eye_position);
+    float  nDotV = dot(viewDir, N);
+    float3 vreflect = viewDir - (2.f * nDotV) * N;
+    float  fresnel = 1.f - nDotV * nDotV;
+    amount = 1.f - fresnel * fresnel; // 0=full env, 1=no env
+    return vreflect;
 }
 
 #endif
