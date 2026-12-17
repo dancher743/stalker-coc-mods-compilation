@@ -106,6 +106,7 @@ All notable changes to this project will be documented in this file.
 - Fixed missing texture references in the R1 water shader
 - Fixed steep parallax calculations in R2/R3 to prevent invalid smoothstep ranges and division by zero
 - Fixed incorrect water reflection factor calculations in R2/R3
+- Fixed the R2 and R3 bloom
 
 ### Optimization
 - Memoized time functions: `get_time_days`, `get_time_hours`, `get_time_minutes` and `get_time_factor`
@@ -115,6 +116,7 @@ All notable changes to this project will be documented in this file.
 - Optimized detail distance calculations by removing unnecessary square root operations
 - Optimized water reflection and Fresnel calculations
 - Optimized rain normal rendering by skipping unnecessary texture samples
+- Optimized the R2 and R3 bloom
 
 ### Framework
 - Added `se_obj_cache` class to work with a cached `se_obj`ects
