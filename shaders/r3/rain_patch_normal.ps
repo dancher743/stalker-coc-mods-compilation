@@ -130,13 +130,6 @@ float4 main ( float2 tc : TEXCOORD0, float2 tcJ : TEXCOORD1 ) : SV_Target
 	float3 waterFallX = GetWaterNMap( s_waterFall, float2(tc1.z, tc1.y+timers.x*fAngleFactor) );
 	float3 waterFallZ = GetWaterNMap( s_waterFall, float2(tc1.x, tc1.y+timers.x*fAngleFactor) );
 
-	float2 IsDir = (float2(fIsZ, fIsX));
-
-//	float2 IsDir = float2(0, 1);
-
-	IsDir = normalize(IsDir);
-
-	float3 waterFall = GetWaterNMap( s_waterFall, float2( dot(tc1.xz, IsDir), tc1.y+timers.x) );
 	
 //	float WeaponAttenuation = smoothstep( 1.0, 1.1, length( _P.xyz ));
 	float WeaponAttenuation = smoothstep( 0.8, 0.9, length( _P.xyz ));

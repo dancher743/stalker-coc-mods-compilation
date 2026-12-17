@@ -14,7 +14,7 @@ function normal                (shader, t_base, t_second, t_detail)
               : distort        (true)
               : fog                (true)
   shader:sampler        ("s_base")       :texture  (tex_base)
-  shader:sampler        ("s_env")        :texture  (tex_env)   : clamp()
+  shader:sampler        ("s_env")        :texture  (tex_env0)  : clamp()
 end
 
 function l_special        (shader, t_base, t_second, t_detail)
@@ -26,6 +26,6 @@ function l_special        (shader, t_base, t_second, t_detail)
         : distort        (true)
   shader:sampler        ("s_base")       :texture  (tex_base)
   shader:sampler        ("s_distort0")   :texture  (tex_dist)
-  shader:sampler        ("s_distort1")   :texture  (tex_dist2)
+  shader:sampler        ("s_distort1")   :texture  (tex_dist)
 end
 

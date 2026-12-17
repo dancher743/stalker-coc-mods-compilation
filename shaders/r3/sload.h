@@ -51,6 +51,7 @@ void UpdateTC( inout p_bumped I)
 									 I.M1.z, I.M2.z, I.M3.z), -I.position.xyz);
 
 		eye = normalize(eye);
+		eye.z = saturate(eye.z);
 		
 		//	Calculate number of steps
 		float nNumSteps = lerp( maxSamples, minSamples, eye.z );
@@ -89,8 +90,11 @@ void UpdateTC( inout p_bumped I)
 		//	Smooth tc position between current and previouse step
 		float	fDelta2 = ((fCurrentBound + fStepSize) - fPrevHeight);
 		float	fDelta1 = (fCurrentBound - fCurrHeight);
-		float	fParallaxAmount = (fCurrentBound * fDelta2 - (fCurrentBound + fStepSize) * fDelta1 ) / ( fDelta2 - fDelta1 );
-		float	fParallaxFade 	= smoothstep(fParallaxStopFade, fParallaxStartFade, I.position.z);
+		float fParallaxDenominator = fDelta2 - fDelta1;
+		float fParallaxAmount = 1.0;
+		if (abs(fParallaxDenominator) > 1e-5)
+			fParallaxAmount = (fCurrentBound * fDelta2 - (fCurrentBound + fStepSize) * fDelta1) / fParallaxDenominator;
+		float fParallaxFade = 1.0 - smoothstep(fParallaxStartFade, fParallaxStopFade, I.position.z);
 		float2	vParallaxOffset = vDelta * ((1- fParallaxAmount )*fParallaxFade);
 		float2	vTexCoord = I.tcdh + vParallaxOffset;
 	

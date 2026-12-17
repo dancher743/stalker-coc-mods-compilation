@@ -58,8 +58,9 @@ uniform half4                J_spot                [6];
 
 half          calc_fogging               (half4 w_pos)      { return dot(w_pos,fog_plane);         }
 half2         calc_detail                (half3 w_pos)      {
-        float                 dtl        = distance                (w_pos,eye_position)*dt_params.w;
-                              dtl        = min              (dtl*dtl, 1);
+        float3 dt_delta = (float3)w_pos - eye_position;
+        float dtl = dot(dt_delta, dt_delta) * (dt_params.w * dt_params.w);
+        dtl = min(dtl, 1);
         half                  dt_mul     = 1  - dtl;        // dt*  [1 ..  0 ]
         half                  dt_add     = .5 * dtl;        // dt+  [0 .. 0.5]
         return                half2      (dt_mul,dt_add);
