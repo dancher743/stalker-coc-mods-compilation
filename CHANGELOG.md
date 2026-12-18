@@ -108,6 +108,7 @@ All notable changes to this project will be documented in this file.
 - Fixed incorrect water reflection factor calculations in R2/R3
 - Fixed the R2 and R3 bloom
 - Fixed parallax surface loader in `sload.h` (R2/R3/R4)
+- Fixed `common_functions.h` in R3 `shaders`
 
 ### Optimization
 - Memoized time functions: `get_time_days`, `get_time_hours`, `get_time_minutes` and `get_time_factor`
@@ -119,6 +120,7 @@ All notable changes to this project will be documented in this file.
 - Optimizerain wet-surface shaders (R2/R3/R4)
 - Optimized the R2 and R3 bloom
 - Optimized parallax surface loader in `sload.h` (R2/R3/R4)
+- Optimized and `common_functions.h` in R3 `shaders`
 
 ### Framework
 - Added `se_obj_cache` class to work with a cached `se_obj`ects
