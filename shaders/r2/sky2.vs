@@ -2,32 +2,35 @@
 
 struct vi
 {
-        float4        p        : POSITION        	;
-        float4        c        : COLOR0        		;
-        float3        tc0      : TEXCOORD0        	;
-        float3        tc1      : TEXCOORD1        	;
+	float4 p   : POSITION;
+	float4 c   : COLOR0;
+	float3 tc0 : TEXCOORD0;
+	float3 tc1 : TEXCOORD1;
 };
 
 struct vf
 {
-        float4        hpos     : POSITION        	;
-        float4        c        : COLOR0        		;
-        float3        tc0      : TEXCOORD0        	;
-        float3        tc1      : TEXCOORD1        	;
+	float4 hpos : POSITION;
+	float4 c    : COLOR0;
+	float3 tc0  : TEXCOORD0;
+	float3 tc1  : TEXCOORD1;
 };
 
-vf main (vi v)
+vf main(vi v)
 {
-        vf                 	o;
+	vf o;
 
-        o.hpos              = mul       (m_WVP, v.p);							// xform, input in world coords
-        o.tc0               = v.tc0;                        					// copy tc
-        o.tc1               = v.tc1;                        					// copy tc
+	o.hpos = mul(m_WVP, v.p); // Transform from world coords
+	o.tc0  = v.tc0;
+	o.tc1  = v.tc1;
+
 #ifdef USE_VTF
-        float	scale		= tex2Dlod	(s_tonemap,float4(.5,.5,.5,.5)).x ;
-        o.c                	= float4	( v.c.rgb*scale*2.0, v.c.a );      		// copy color, pre-scale by tonemap //float4 ( v.c.rgb*scale*2, v.c.a );
+	// Explicit mip level 0.0 in .w component
+	float scale = tex2Dlod(s_tonemap, float4(0.5, 0.5, 0.0, 0.0)).x;
+	o.c = float4(v.c.rgb * (scale * 2.0), v.c.a);
 #else
-        o.c                	= v.c       ;										// copy color, low precision
+	o.c = v.c;
 #endif
-        return              o;
+
+	return o;
 }
