@@ -115,7 +115,7 @@ All notable changes to this project will be documented in this file.
 - Optimized `get_option` function in `axr_main_options.script`
 - Optimized detail distance calculations by removing unnecessary square root operations
 - Optimized water reflection and Fresnel calculations
-- Optimized rain normal rendering by skipping unnecessary texture samples
+- Optimizerain wet-surface shaders (R2/R3/R4)
 - Optimized the R2 and R3 bloom
 
 ### Framework

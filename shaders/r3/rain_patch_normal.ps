@@ -2,161 +2,148 @@
 #include "lmodel.h"
 #include "shadow.h"
 
+float3x4 m_sunmask; // ortho-projection
+Texture3D s_water;
+Texture2D s_waterFall;
+float4 RainDensity; // float
+float4 WorldX;      // Float3
+float4 WorldZ;      // Float3
 
-float3x4 m_sunmask;	// ortho-projection
-//Texture2D	s_water;
-Texture3D	s_water;
-Texture2D	s_waterFall;
-float4	RainDensity;	//	float
-float4	WorldX;	//	Float3	
-float4	WorldZ;	//	Float3	
-
-
-float3	GetNVNMap( Texture3D s_texture, float3 tc, float3 tcDDX, float3 tcDDY)
+float3 GetNVNMap(Texture3D s_texture, float3 tc, float lod)
 {
-	//	Unpack NVidia normal map.
-	// Scale gradients by 2^-3 to preserve the original SampleBias(..., -3) LOD.
-	float4 water = s_texture.SampleGrad( smp_base, tc, tcDDX * 0.125, tcDDY * 0.125 ) - 0.5;
+	// Unpack NVidia normal map using explicit LOD (avoids expensive ddx/ddy outside branch)
+	float4 water = s_texture.SampleLevel(smp_base, tc, lod) - 0.5;
 
-	//	Swizzle
+	// Swizzle
 	water.xyz = water.wyz;
 
-	//	Renormalize (*2) and scale (*3)
-	water.xyz *= 6;
-
-//	water.y = sqrt(1-water.x*water.x-water.z*water.z);
+	// Renormalize (*2) and scale (*3)
+	water.xyz *= 6.0;
 	water.y = 0.1;
 
 	return water.xyz;
 }
 
-
-float3	GetWaterNMap( Texture2D s_texture, float2 tc, float2 tcDDX, float2 tcDDY)
+float3 GetWaterNMap(Texture2D s_texture, float2 tc, float lod)
 {
-	//	Unpack normal map using gradients computed before dynamic branching.
-	float4 water = s_texture.SampleGrad( smp_base, tc, tcDDX, tcDDY );
-	water.xyz = (water.xzy-0.5)*2;
-
-//	water.xyz *= 3;
+	// Unpack normal map using explicit LOD
+	float4 water = s_texture.SampleLevel(smp_base, tc, lod);
+	water.xyz = (water.xzy - 0.5) * 2.0;
 
 	water.xyz *= 0.4;
-
 	water.y = 0.1;
 
 	return water.xyz;
 }
-
 
 #ifndef ISAMPLE
 #define ISAMPLE 0
 #endif
 
-
 #ifdef GBUFFER_OPTIMIZATION
 #ifdef MSAA_OPTIMIZATION
-float4 main ( float2 tc : TEXCOORD0, float2 tcJ : TEXCOORD1, float4	Color	: COLOR, float4 pos2d : SV_Position, uint iSample : SV_SAMPLEINDEX  ) : SV_Target
+float4 main(float2 tc : TEXCOORD0, float2 tcJ : TEXCOORD1, float4 Color : COLOR, float4 pos2d : SV_Position, uint iSample : SV_SAMPLEINDEX) : SV_Target
 #else
-float4 main ( float2 tc : TEXCOORD0, float2 tcJ : TEXCOORD1, float4	Color	: COLOR, float4 pos2d : SV_Position ) : SV_Target
+float4 main(float2 tc : TEXCOORD0, float2 tcJ : TEXCOORD1, float4 Color : COLOR, float4 pos2d : SV_Position) : SV_Target
 #endif
 #else
 #ifdef MSAA_OPTIMIZATION
-float4 main ( float2 tc : TEXCOORD0, float2 tcJ : TEXCOORD1, uint iSample : SV_SAMPLEINDEX ) : SV_Target
+float4 main(float2 tc : TEXCOORD0, float2 tcJ : TEXCOORD1, uint iSample : SV_SAMPLEINDEX) : SV_Target
 #else
-float4 main ( float2 tc : TEXCOORD0, float2 tcJ : TEXCOORD1 ) : SV_Target
+float4 main(float2 tc : TEXCOORD0, float2 tcJ : TEXCOORD1) : SV_Target
 #endif
 #endif
 {
 #ifdef GBUFFER_OPTIMIZATION
 #ifdef MSAA_OPTIMIZATION
-	gbuffer_data gbd = gbuffer_load_data( tc, pos2d, iSample );
+	gbuffer_data gbd = gbuffer_load_data(tc, pos2d, iSample);
 #else
-	gbuffer_data gbd = gbuffer_load_data( tc, pos2d, ISAMPLE );
+	gbuffer_data gbd = gbuffer_load_data(tc, pos2d, ISAMPLE);
 #endif
 #else
 #ifdef MSAA_OPTIMIZATION
-	gbuffer_data gbd = gbuffer_load_data( tc, iSample );
+	gbuffer_data gbd = gbuffer_load_data(tc, iSample);
 #else
-	gbuffer_data gbd = gbuffer_load_data( tc, ISAMPLE );
+	gbuffer_data gbd = gbuffer_load_data(tc, ISAMPLE);
 #endif
 #endif
-	float4 _P = float4( gbd.P, 1.0 );
-	float3 _N = gbd.N;
-	float3	D = gbd.C;		// rgb	//.gloss
 
-	_N.xyz = normalize(_N.xyz);
+	float4 _P = float4(gbd.P, 1.0);
+	float3 _N = normalize(gbd.N);
+	float3 D  = gbd.C; // rgb
 
-	float4 PS = mul( m_shadow,  _P );
+	float4 PS     = mul(m_shadow, _P);
+	float3 WorldP = mul(m_sunmask, _P);
+	float3 WorldN = mul((float3x3)m_sunmask, _N);
 
-	float3 WorldP	= mul( m_sunmask, _P );
-	float3 WorldN	= mul( m_sunmask, _N.xyz );
+	// Keep shadow_rain outside [branch] because shadow.h uses gradient-dependent Sample()
+	float s = shadow_rain(PS, WorldP.xz - WorldN.xz);
 
-	// Read rain projection with some jetter. Also adding pixel normal 
-	// factor to jitter to make rain strips more realistic.
-	float s          = shadow_rain( PS, WorldP.xz - WorldN.xz );  	
-	
-	//	Apply distance falloff
-	//float	fAtten = 1 - smoothstep( 10, 30, length( _P.xyz ));
-	// Using fixed fallof factors according to float16 depth coordinate precision.
-	float	fAtten = 1 - smoothstep( 5, 25, _P.z );
-	s	*= fAtten*fAtten;
+	// Apply distance falloff
+	float fAtten = 1.0 - smoothstep(5.0, 25.0, _P.z);
+	s *= fAtten * fAtten * RainDensity.x;
 
-	//	Apply rain density
-	s	*= RainDensity.x;
+	float fIsUp = -dot(Ldynamic_dir.xyz, _N);
+	s *= saturate(fIsUp * 10.0 + 5.5);
 
-	float fIsUp = -dot( Ldynamic_dir.xyz, _N.xyz );
-	s *= saturate(fIsUp*10+(10*0.5)+0.5);
-	fIsUp = max(0, fIsUp);
+	// Use squared distance to avoid sqrt(): 0.8^2 = 0.64, 0.9^2 = 0.81
+	float WeaponAttenuation = smoothstep(0.64, 0.81, dot(_P.xyz, _P.xyz));
+	float ApplyNormalCoeff  = s * WeaponAttenuation;
 
-//	float WeaponAttenuation = smoothstep( 1.0, 1.1, length( _P.xyz ));
-	float WeaponAttenuation = smoothstep( 0.8, 0.9, length( _P.xyz ));
-	float ApplyNormalCoeff = s * WeaponAttenuation;
-	float3 water = 0;
-
-	// Calculate texture gradients outside dynamic flow control.
-	// The rain texture samples can then safely use SampleGrad inside [branch].
-	float3 waterSplashTC = float3( WorldP.xz, timers.x*3.0 );
-	float3 waterSplashDDX = ddx( waterSplashTC );
-	float3 waterSplashDDY = ddy( waterSplashTC );
-
-	float fIsX = WorldN.x;
-	float fIsZ = WorldN.z;
-	float3 tc1 = WorldP / 2;
-
-	float fAngleFactor = 1 - fIsUp;
-	fAngleFactor = 0.1*ceil(10*fAngleFactor);
-	fAngleFactor *= 0.30;
-
-	float2 waterFallXTC = float2( tc1.z, tc1.y+timers.x*fAngleFactor );
-	float2 waterFallXDDX = ddx( waterFallXTC );
-	float2 waterFallXDDY = ddy( waterFallXTC );
-	float2 waterFallZTC = float2( tc1.x, tc1.y+timers.x*fAngleFactor );
-	float2 waterFallZDDX = ddx( waterFallZTC );
-	float2 waterFallZDDY = ddy( waterFallZTC );
-
-	// Skip normal-map lookups when rain has no effect on this pixel.
+	// Skip all normal-map lookups and math when rain has no effect on this pixel
 	[branch]
-	if (ApplyNormalCoeff != 0.0)
+	if (ApplyNormalCoeff > 0.0001)
 	{
-		float3 waterSplash = GetNVNMap( s_water, waterSplashTC, waterSplashDDX, waterSplashDDY );
-		float3 waterFallX = GetWaterNMap( s_waterFall, waterFallXTC, waterFallXDDX, waterFallXDDY );
-		float3 waterFallZ = GetWaterNMap( s_waterFall, waterFallZTC, waterFallZDDX, waterFallZDDY );
+		fIsUp = max(0.0, fIsUp);
+		float absX = abs(WorldN.x);
+		float absZ = abs(WorldN.z);
 
-		water = waterSplash*(fIsUp*ApplyNormalCoeff);
-		water += waterFallX.yxz*(abs(fIsX)*ApplyNormalCoeff);
-		water += waterFallZ.zxy*(abs(fIsZ)*ApplyNormalCoeff);
+		// Approximate mip level from view depth (_P.z) to prevent aliasing without ddx/ddy
+		float mipSplash = max(0.0, log2(_P.z * 0.25) - 3.0);
+		float mipFall   = max(0.0, log2(_P.z * 0.15));
 
-		// Translate normal map to view space.
-		water = mul( m_V, water );
+		float3 water = 0;
+
+		// Sample top ripples only on upward-facing surfaces
+		[branch]
+		if (fIsUp > 0.001)
+		{
+			float3 waterSplashTC = float3(WorldP.xz, timers.x * 3.0);
+			float3 waterSplash   = GetNVNMap(s_water, waterSplashTC, mipSplash);
+			water += waterSplash * fIsUp;
+		}
+
+		// Sample wall streaks only on vertical/sloped surfaces
+		[branch]
+		if ((absX + absZ) > 0.001)
+		{
+			float3 tc1 = WorldP * 0.5;
+			float fAngleFactor = (0.1 * ceil(10.0 * (1.0 - fIsUp))) * 0.30;
+			float flowOffset   = timers.x * fAngleFactor;
+
+			[branch]
+			if (absX > 0.001)
+			{
+				float2 waterFallXTC = float2(tc1.z, tc1.y + flowOffset);
+				float3 waterFallX   = GetWaterNMap(s_waterFall, waterFallXTC, mipFall);
+				water += waterFallX.yxz * absX;
+			}
+
+			[branch]
+			if (absZ > 0.001)
+			{
+				float2 waterFallZTC = float2(tc1.x, tc1.y + flowOffset);
+				float3 waterFallZ   = GetWaterNMap(s_waterFall, waterFallZTC, mipFall);
+				water += waterFallZ.zxy * absZ;
+			}
+		}
+
+		// Scale once and translate normal map to view space
+		water = mul((float3x3)m_V, water * ApplyNormalCoeff);
+		_N = normalize(_N + water);
 	}
-	
-	//return float4(water.xyz,1); // holger
 
-	_N += water.xyz;
+	s *= dot(D, 0.3333333);
 
-	_N = normalize(_N);
-
-	s *= dot(D.xyz, float3(0.33, 0.33, 0.33));
-//	s *= 0.5*fIsUp+0.5;
-
-	return float4(_N,s);
+	return float4(_N, s);
 }
