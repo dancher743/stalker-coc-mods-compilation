@@ -21,6 +21,7 @@ All notable changes to this project will be documented in this file.
 - Restored grass densitiy and grass distance options
 - Reworked squad migration
 - Restored unique names for Ecologist NPCs
+- Improved, fixed and optimizated S.W.T.C Call of Chernobyl shaders
 
 ### Improvements
 - Added `1.25` as factor into population factors
