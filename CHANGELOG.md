@@ -66,6 +66,7 @@ All notable changes to this project will be documented in this file.
 - Removed unused wind calculations from static tree vertex shaders
 - Removed unused wave and wind uniforms from static tree shader variants
 - Improved Dynamic Lighting & Emissives, Sky Rendering and Cloud Layer shaders
+- Improved headers and сore definitions in shaders
 
 ### Fixes
 - Refactored the code of Fast Travel options
