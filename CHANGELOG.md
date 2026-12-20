@@ -34,7 +34,6 @@ All notable changes to this project will be documented in this file.
 - Balanced all teleporting time of the level changers to/from Radar
 - Reduced the cost of the second player name change (from 15,000 RU to 10,000 RU)
 - Added duplication check to the first and last name generation logic
-- Restored original ignore chance of angry stash owner message
 - Rebalanced chances of getting artifacts from corpses
 - Added check for counter doublication of a victim squad in `sim_squad_offline_combat.script`
 - Removed smart combats, added min-max to distance of map combats due to a "corpse apocalypse"
