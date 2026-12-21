@@ -23,7 +23,6 @@ _out main(v2p I)
 	float3 sky;
 
 	// Skip sampling the second sky cubemap when weather blend factor is at extremes (0 or 1)
-	[branch]
 	if (I.factor.w <= 0.0001)
 	{
 		sky = texCUBE(s_sky0, I.tc0).rgb;

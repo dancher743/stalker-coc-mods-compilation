@@ -27,8 +27,9 @@ float4 main(float4 tc : TEXCOORD0, float4 tcJ : TEXCOORD1) : COLOR
 	float  rsqr;
 	float4 light = plight_local(m, _P.xyz, _N.xyz, Ldynamic_pos, Ldynamic_pos.w, rsqr);
 
-	// Skip expensive shadow and lightmap lookups outside the light's effective radius
-	[branch]
+	float4 out_color = 0;
+
+	// Single exit point required by SM 3.0 compiler (avoids error X3500)
 	if (rsqr < 1.0)
 	{
 		// Keep full float precision for shadow matrix projection to prevent shadow jitter
@@ -54,8 +55,8 @@ float4 main(float4 tc : TEXCOORD0, float4 tcJ : TEXCOORD1) : COLOR
 		lightmap = tex2Dproj(s_lmap, PS);
 #endif
 
-		return blendp(Ldynamic_color * light * s * lightmap, tc);
+		out_color = blendp(Ldynamic_color * light * s * lightmap, tc);
 	}
 
-	return 0;
+	return out_color;
 }

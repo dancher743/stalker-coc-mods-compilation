@@ -26,7 +26,6 @@ static const float fParallaxStopFade  = 12.0f;
 
 void UpdateTC(inout p_bumped I)
 {
-	[branch]
 	if (I.position.z < fParallaxStopFade)
 	{
 		const float maxSamples      = 25.0;
@@ -51,14 +50,13 @@ void UpdateTC(inout p_bumped I)
 		float  fCurrHeight       = 0.0;
 		float  fCurrentBound     = 1.0;
 
-		[loop]
 		for (; fCurrHeight < fCurrentBound; fCurrentBound -= fStepSize)
 		{
 			vTexCurrentOffset += vTexOffsetPerStep;
 			fCurrHeight = tex2Dlod(s_bumpX, float4(vTexCurrentOffset, 0, 0)).a;
 		}
 
-		// Reconstruct previous step's data using explicit LOD 0 (avoids gradient warning and float3 truncation)
+		// Reconstruct previous step's data using explicit LOD 0
 		vTexCurrentOffset -= vTexOffsetPerStep;
 		float fPrevHeight = tex2Dlod(s_bumpX, float4(vTexCurrentOffset, 0, 0)).a;
 
