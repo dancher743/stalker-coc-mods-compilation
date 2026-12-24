@@ -20,7 +20,6 @@ All notable changes to this project will be documented in this file.
 * Improved night-time NPC reaction to the player and companions flashlights
 * Reduced the cost of the second player name change (from 15,000 RU to 10,000 RU)
 * Added duplication check to the first and last name generation logic
-* Restored original ignore chance of angry stash owner message
 * Added check for counter doublication of a victim squad in `sim_squad_offline_combat.script`
 * Balanced all teleporting time of the level changers to/from Radar
 * Added "group_id is not equal to 65535" checks to `ReportDeathByOfflineCombat` method in `DynamicNewsManager`
