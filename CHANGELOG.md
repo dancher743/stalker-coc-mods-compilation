@@ -45,7 +45,7 @@ All notable changes to this project will be documented in this file.
 * Added `actor_hand_radio` and `wpn_ak74_m1` to `ignore_sections` in `xr_corpse_detection.ltx`
 * Added missing `ston_megabrick_iov_bump` bump map
 * Fixed excess whisper ambient in `l11_pripyat.ltx` and `pripyat.ltx`
-* Made supplies of ecolog explorer guards more lore-friendly
+* Made supplies of ecolog explorer guards and `ecolog_loadout` more lore-friendly
 * Added missing option check to `sim_squad_offline_combat.script`
 * Added `ecolog` to `loot_mutant_communities` section in `xr_corpse_detection.ltx`
 * Added check on `loot_mutant_communities` from `xr_corpse_detection.ltx` to Offline Combats
