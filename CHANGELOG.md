@@ -35,6 +35,7 @@ All notable changes to this project will be documented in this file.
 * Refactored `get_option` function in `axr_main_options.script`
 * Imporved a code of `sim_squad_offline_combat.script`
 * Refactored `WeatherManager:get_period_with_prob` method
+* Balanced stashes renewing
 
 ### Fixes
 * Refactored the code of Fast Travel options
@@ -61,6 +62,7 @@ All notable changes to this project will be documented in this file.
 * Fixed incorrect pre cataclysm weather
 * Fixed night skybox mismatch between default and subperiod weather
 * Fixed a conflict between the actor's disguise comminity and assault task status checks
+* Fixed incorrect `time_min` string in `renewing` section in `coc_treasure_manager.ltx`
 
 ### Optimization
 * Memoized time functions: `get_time_days`, `get_time_hours`, `get_time_minutes` and `get_time_factor`
