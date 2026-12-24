@@ -12,17 +12,19 @@ local weather_manager = nil
 local prev_sec = 0
 local diff_sec = 0
 local last_amb = {}
-valid_levels = {}
-bLevelUnderground = false
-weather_tbl = atmosfear_options.weather_tbl
+local weather_tbl = atmosfear_options.weather_tbl
+local default_period = "clear"
 
 local levels_without_panorama = {
-	l10_limansk = true,
-	l11_pripyat = true,
-	l12_stancia = true,
-	l12_stancia_2 = true,
-	l13_generators = true
+	["l10_limansk"] = true,
+	["l11_pripyat"] = true,
+	["l12_stancia"] = true,
+	["l12_stancia_2"] = true,
+	["l13_generators"] = true
 }
+
+valid_levels = {}
+bLevelUnderground = false
 
 function atmosfear_init()
 	if not (is_empty(valid_levels)) then 
@@ -82,9 +84,9 @@ function WeatherManager:__init()
 		printf("error when open weather_dynamic_graphs.ltx")
 	end
 	self.dof_factor=1
-	self.period_prev=nil
-	self.period=self:get_next_period("clear")
-	self.period_next=self:get_next_period("clear")
+	self.period_prev=default_period
+	self.period=self:get_next_period(default_period)
+	self.period_next=self:get_next_period(self.period)
 	self.subperiod_prev=nil
 	self.subperiod=nil
 	self.transition_period=false
@@ -267,10 +269,10 @@ function WeatherManager:change_period()
 		if (self.pre_blowout_period == false) then
 			self.pre_blowout_period = true
 			self.period_prev = self.period
+			self.period = self:get_period_with_prob("global_pre_blowout")
 			self.period_next = self:get_next_period(self.period)
 			self.subperiod_prev = self.subperiod
-			self.subperiod = self:get_subperiod(self.period)
-			self.period = self:get_period_with_prob("global_pre_blowout")
+			self.subperiod = nil
 			self:reset_last_period_change_date()
 			self.transition_period = true
 		end
@@ -285,7 +287,7 @@ function WeatherManager:change_period()
 			self.period = (self.pre_blowout_period and "storm") or self:get_period_with_prob("global_pre_fallout")
 			self.period_next = self:get_next_period(self.period)
 			self.subperiod_prev = self.subperiod
-			self.subperiod = self:get_subperiod(self.period)
+			self.subperiod = nil
 			self:reset_last_period_change_date()
 			self.transition_period = true
 		end
@@ -298,7 +300,12 @@ function WeatherManager:change_period()
 		self.period = self.period_next
 		self.period_next = self:get_next_period(self.period)
 		self.subperiod_prev = self.subperiod
-		self.subperiod = self:get_subperiod(self.period)
+		local dont_change_subperiod_at_night = level.get_time_hours() < 8 -- Dancher: to prevent mismatch between default and subperiod night skyboxes
+		if (dont_change_subperiod_at_night) then
+			self.subperiod = self.subperiod_prev
+		else
+			self.subperiod = self:get_subperiod(self.period)
+		end
 		self:reset_last_period_change_date()
 		self.transition_period = true
 	end
@@ -421,7 +428,7 @@ function WeatherManager:select_weather(now,loaded)
 			weather = weather.."_pre_fallout"
 		else
 			if not (self.period) then
-				self.period = "clear"
+				self.period = default_period
 			end
 			weather = weather.."_"..self.period
 		end
@@ -544,28 +551,17 @@ function WeatherManager:get_periods(section)
 end
 
 function WeatherManager:get_period_with_prob(section)
-	local periods = alun_utils.parse_ini_section_to_array(self.graphs_ini,section)
+	local periods = alun_utils.parse_ini_section_to_array(self.graphs_ini, section)
 	
 	if not (periods) then
 		return nil
 	end
 	
-	local sum=0
-	for _,prob in pairs(periods) do
-		sum=sum+prob
+	for period, prob in pairs(periods) do
+		periods[period] = tonumber(prob) or 0
 	end
 	
-	local rnd=(math.random(1,100)/100)*sum
-	local next_period
-	for period,prob in pairs(periods) do
-		next_period=period
-		rnd=rnd-prob
-		if (rnd<=0) then
-			break
-		end
-	end
-	
-	return next_period
+	return utils.random_with_weights(periods)
 end
 
 --##################################################################################################

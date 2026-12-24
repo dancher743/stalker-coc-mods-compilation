@@ -959,7 +959,8 @@ function contains(array, value)
 end
 
 function random_in_itable(t)
-    return t[math.random(#t)]
+    local i = math.random(#t)
+	return t[i], i
 end
 
 -- from Anomaly 1.5.1.2

@@ -2,7 +2,7 @@
 <xml>
     <!-------------------------ECOLOG------------------------------>
     <specific_character id="sim_default_ecolog_0_default_0" team_default = "1">
-    <name>GENERATE_NAME_stalker</name>
+    <name>GENERATE_NAME_science</name>
     <icon>ui_inGame2_ecolog_orange</icon>
     <map_icon x="1" y="0"></map_icon>
     <bio>Member of mobile science camp. Detailed information is missing.</bio>
@@ -26,7 +26,7 @@
     </specific_character>
     
     <specific_character id="sim_default_ecolog_0_default_1" team_default = "1">
-    <name>GENERATE_NAME_stalker</name>
+    <name>GENERATE_NAME_science</name>
     <icon>ui_inGame2_ecolog_blue</icon>
     <map_icon x="1" y="0"></map_icon>
     <bio>Member of mobile science camp. Detailed information is missing.</bio>
@@ -50,7 +50,7 @@
     </specific_character>
     
     <specific_character id="sim_default_ecolog_0_default_2" team_default = "1">
-    <name>GENERATE_NAME_stalker</name>
+    <name>GENERATE_NAME_science</name>
     <icon>ui_inGame2_ecolog_brown</icon>
     <map_icon x="1" y="0"></map_icon>
     <bio>Member of mobile science camp. Detailed information is missing.</bio>
@@ -74,7 +74,7 @@
     </specific_character>
     
     <specific_character id="sim_default_ecolog_0_default_3" team_default = "1">
-    <name>GENERATE_NAME_stalker</name>
+    <name>GENERATE_NAME_science</name>
     <icon>ui_inGame2_ecolog_green</icon>
     <map_icon x="1" y="0"></map_icon>
     <bio>Member of mobile science camp. Detailed information is missing.</bio>
@@ -98,7 +98,7 @@
     </specific_character>
     
     <specific_character id="sim_default_ecolog_0_default_4" team_default = "1">
-    <name>GENERATE_NAME_stalker</name>
+    <name>GENERATE_NAME_science</name>
     <icon>ui_inGame2_ecolog_white</icon>
     <map_icon x="1" y="0"></map_icon>
     <bio>Member of mobile science camp. Detailed information is missing.</bio>
@@ -122,7 +122,7 @@
     </specific_character>
     
     <specific_character id="sim_default_ecolog_0_default_5" team_default = "1">
-    <name>GENERATE_NAME_stalker</name>
+    <name>GENERATE_NAME_science</name>
     <icon>ui_inGame2_ecolog_yellow</icon>
     <map_icon x="1" y="0"></map_icon>
     <bio>Member of mobile science camp. Detailed information is missing.</bio>

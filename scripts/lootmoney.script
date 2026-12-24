@@ -100,9 +100,7 @@ function lootmoney(npc) -- player character is looting a npc or creature
 	local stash_dropped = utils.se_obj_load_var(npc_id,STR_EMPTY,stash_dropped_varname,false)
 	if (has_chance(lootmoney_stashchance) and lootmoney_stash and stash_dropped == false) then -- spawn random stash
 		local bonus = {}
-		if (has_chance01(0.5)) then
-			coc_treasure_manager.try_add_unique_weapon(bonus)
-		end
+		coc_treasure_manager.try_add_unique_weapon(bonus)
 		local hint = strformat(strtransl("st_itm_stash_of_character"), npc_name, strtransl(character_community(npc)))
 		coc_treasure_manager.create_random_stash(nil, hint, bonus)
 	end

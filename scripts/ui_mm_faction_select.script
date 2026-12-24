@@ -397,7 +397,7 @@ function faction_ui:__init(owner) super()
 	self.table_inv = {}
 	self.table_difficulty = {"novice","stalker","veteran","master"}
 	self.table_companions = {STR_ZERO,STR_ONE,"2","3"}
-	self.table_populations = {"0.1","0.25","0.5","1.0","1.5"}
+	self.table_populations = {"0.1","0.25","0.5","1.0","1.25","1.5"}
 	
 	self.table_hardcore_lives = {}
 	local n = ini_opt:line_count("new_game_hardcore_lives") or 0
@@ -1362,6 +1362,9 @@ function faction_ui:GetFirstNameRandomly()
 	local subset = self:GetNameSubset()
 	local name_cnt = ini:r_float_ex("stalker_names_"..subset,"name_cnt")
 	local first_name = game.translate_string( strformat("name_%s_%s",subset,math.random(0,name_cnt-1)) )
+	if (self.first_name == first_name and name_cnt > 0) then
+		return self:GetFirstNameRandomly()
+	end
 	return first_name
 end
 
@@ -1369,6 +1372,9 @@ function faction_ui:GetLastNameRandomly()
 	local subset = self:GetNameSubset()
 	local last_name_cnt = ini:r_float_ex("stalker_names_"..subset,"last_name_cnt")
 	local last_name = game.translate_string( strformat("lname_%s_%s",subset,math.random(0,last_name_cnt-1)) )
+	if (self.last_name == last_name and last_name_cnt > 0) then
+		return self:GetLastNameRandomly()
+	end
 	return last_name
 end
 

@@ -44,7 +44,9 @@ local renewing_next_time = 0
 local ltx = ini_file("plugins\\coc_treasure_manager.ltx")
 local valid_item_list = nil
 
+local unique_weapon_info_postfix = "_stashed"
 local unique_weapons = {}
+local unique_weapons_id = {}
 
 local descr_type_weights = { [0] = 10, [1] = 80, [2] = 10 }
 ------------------------------------------------------------------------------------------------------------------
@@ -62,7 +64,11 @@ local function on_game_load()
 		local result, id, value = false, STR_EMPTY, STR_EMPTY
 		for i=0, n-1 do
 			result, id, value = ltx:r_line_ex(ltx_section, i, STR_EMPTY, STR_EMPTY)
-			unique_weapons[id] = tonumber(value) or 0
+			local weapon_info = get_unique_weapon_info(id)
+			if (has_alife_info(weapon_info) == false) then
+				unique_weapons[id] = tonumber(value) or 0
+				table.insert(unique_weapons_id, id)
+			end
 		end
 	end
 	
@@ -657,29 +663,27 @@ function try_spawn_treasure(box)
 	end
 end
 
+function get_unique_weapon_info(weapon_section)
+	return weapon_section .. unique_weapon_info_postfix
+end
+
 function try_add_unique_weapon(bonus_items)
-	if (bonus_items == nil) then
+	if (bonus_items == nil or #unique_weapons_id == 0) then
 		return false
 	end
-	
-	utils.shuffle_table(unique_weapons)
-	local weapon_info_postfix = "%s_stashed"
-	
-	for weapon_section,weapon_chance in pairs(unique_weapons) do
-		local weapon_info = strformat(weapon_info_postfix,weapon_section)
-		
-		if (not has_info(weapon_info)) then
-			local can_add_weapon = has_chance01(weapon_chance)
-			
-			if (can_add_weapon) then
-				table.insert(bonus_items, weapon_section)
-				give_info(weapon_info)
-			end
-			
-			return can_add_weapon
-		end
+
+	local weapon_section, weapon_index = utils.random_in_itable(unique_weapons_id)
+	local weapon_chance = unique_weapons[weapon_section]
+
+	if (has_chance01(weapon_chance)) then
+		table.insert(bonus_items, weapon_section)
+		local weapon_info = get_unique_weapon_info(weapon_section)
+		give_info(weapon_info)
+		unique_weapons[weapon_section] = nil
+		table.remove(unique_weapons_id, weapon_index)
+		return true
 	end
-	
+
 	return false
 end
 

@@ -7,8 +7,25 @@ local guid = {}
 local curr_guid = {}
 debug = false
 
-local beep_1 = sound_object([[device\pda\pda_beep_1]])
-local beep_2 = sound_object([[device\pda\pda_beep_2]])
+local beep_1 = [[device\pda\pda_beep_1]]
+local beep_2 = [[device\pda\pda_beep_2]]
+
+local function inc_faction_goodwill_to_actor(squad_id, amount)
+	local squad = alife_object(squad_id)
+	if (squad) then
+		local communities = {}
+		for k in squad:squad_members() do
+			local member = db.storage[k.id] and db.storage[k.id].object
+			if (member) then
+				communities[member:character_community()] = true
+			end
+		end
+		local actor = db.actor
+		for community,_ in pairs(communities) do
+			xr_effects.inc_faction_goodwill_to_actor(actor, nil, {community, amount})
+		end
+	end
+end
 
 function load_state()
 	guid = jg_utils.l_v("guid", {})
@@ -27,7 +44,11 @@ function squad_on_npc_death(squad,se_npc)
 	if ((squad.id == curr_guid['squad_id']) and (squad:npc_count() == 0)) then
 		if db.actor:has_info('guider_start') then
 			news_manager.send_tip(db.actor, game.translate_string("ui_st_jg_squad_killed"), nil, nil, 5000)
-			xr_statistic.inc_actor_reputation(-1000)
+			local function postpone_for_next_frame()
+				xr_statistic.inc_rank("guider_job_failed")
+				inc_faction_goodwill_to_actor(squad.id,-100)
+			end
+			SkipFrame(postpone_for_next_frame)
 		end
 		clear()
 	end
@@ -36,21 +57,6 @@ function on_game_start()
 	RegisterScriptCallback("load_state",load_state)
 	RegisterScriptCallback("save_state",save_state)
 	RegisterScriptCallback("squad_on_npc_death",squad_on_npc_death)
-end
-
-local function get_next_follower_hours()
-	local random_number = math.random(3)
-	local min_hours, max_hours = 1, 1
-	
-	if (random_number == 1) then
-		min_hours, max_hours = 11, 23
-	elseif (random_number == 2)  then
-		min_hours, max_hours = 24, 47
-	elseif (random_number == 3)  then
-		min_hours, max_hours = 48, 71
-	end
-	
-	return math.random(min_hours, max_hours)
 end
 
 function clear()
@@ -68,7 +74,7 @@ function clear()
 	jg_utils.d_v("curr_guid")
 	jg_hud_timer.try_stop()
 	jg_timers.stop_g_timer('guid_fail')
-	jg_timers.g_start_timer('guid_msg',1,get_next_follower_hours(),59,'jg_guider','prepare_follower')
+	jg_timers.g_start_timer('guid_msg',0,math.random(0,2),59,'jg_guider','prepare_follower')
 end 
 
 local function clear_guid()
@@ -137,11 +143,13 @@ function prepare_follower()
 		guid.spot_id = spot_id
 	end
 	
-	local news_text = string.format(game.translate_string('st_jg_14'), game.translate_string(level_name), dynamic_news_helper.GetPointDescription(npc))
-	send_tip(npc, news_text, beep_1)
+	if (get_check_option("show_guide_job_news_msg")) then
+		local news_text = string.format(strtransl('st_jg_14'), strtransl(level_name), dynamic_news_helper.GetPointDescription(npc))
+		send_tip(npc, news_text, beep_1)
+	end
 	
 	-- Запускаем таймер следующего вызова этой функции
-	jg_timers.g_start_timer('guid_msg',0,get_next_follower_hours(),59,'jg_guider','prepare_follower')
+	jg_timers.g_start_timer('guid_msg',0,guid.timer-1,59,'jg_guider','prepare_follower')
 end
 
 function activate()
@@ -183,8 +191,9 @@ function complete(actor,npc)
 		dialogs.relocate_money(actor,get_nadbavka(),"in")
 	end
 	
-	xr_statistic.inc_actor_reputation(100)
 	dialogs_axr_companion.remove_companions_from_squad(actor,npc)
+	xr_statistic.inc_rank("guider_job_completed")
+	inc_faction_goodwill_to_actor(curr_guid['squad_id'],100)
 	clear()
 end
 
@@ -215,15 +224,23 @@ function fail()
 	local squad = alife():object(curr_guid['squad_id'])
 	jg_utils.squad_switcher(squad,func) -- выкидыш при помощи переключателя
 ]]
-	local m = db.actor:money()
-	if (m >= curr_guid['neustoika']) then 
+	local money = db.actor:money()
+	local has_money = money >= curr_guid['neustoika']
+	if (has_money) then 
 		jg_utils.change_money(curr_guid['neustoika'], "out")
 	else
-		jg_utils.change_money(m, "out")
+		jg_utils.change_money(money, "out")
 	end
-	xr_statistic.inc_actor_reputation(-500)
-	local snpc = alife():object(get_comm_id(curr_guid['squad_id']))
+	local squad_id = curr_guid['squad_id']
+	local snpc = alife_object(get_comm_id(squad_id))
 	alun_utils.execute_script_on_squad(snpc,axr_companions.remove_from_actor_squad)
+	if (has_money) then
+		xr_statistic.inc_rank("guider_job_failed")
+		inc_faction_goodwill_to_actor(squad_id,-50)
+	else
+		xr_statistic.inc_rank("guider_job_failed_no_money")
+		inc_faction_goodwill_to_actor(squad_id,-100)
+	end
 	clear()
 end
 
@@ -269,6 +286,18 @@ function prec_5(actor, npc)
 	if curr_guid.target_level == level.name() and (type(npc.position) == STR_FUNCTION and npc:position() or npc.position):distance_to_sqr(vector():set(curr_guid.pos[1], curr_guid.pos[2], curr_guid.pos[3])) <= 25*25 then
 		return true
 	end
+end
+
+function get_need_job_phrase()
+	local phase = nil
+
+	if (get_check_option("show_guide_job_news_msg")) then
+		phase = "st_jg_3"
+	else
+		phase = "st_jg_31"
+	end
+
+	return strtransl(phase)
 end
 
 function get_phrase_1()
@@ -323,7 +352,7 @@ function send_tip(npc, news_text, news_sound)
 	local news_caption = strformat("%s, %s", npc:character_name(), game.translate_string(npc:character_community()))
 	local news_icon = npc:character_icon()
 	db.actor:give_game_news(news_caption, news_text, news_icon, 0, 15000)
-	news_sound:play(db.actor,0,sound_object.s2d)
+	xr_sound.play_sound_by_path(news_sound, false)
 end
 
 function has_guiding_started()

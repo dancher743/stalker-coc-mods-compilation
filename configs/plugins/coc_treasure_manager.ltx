@@ -151,22 +151,21 @@ helm_hardhat_snag
 
 ;List of unique weapon sections to add into loot
 [unique_weapon_sections]
-wpn_walther_up2							= 0.25
-wpn_colt1911_up2                        = 0.25
-wpn_fort_up                             = 0.25
-wpn_g36_up2                             = 0.25
-wpn_sig550_up2                          = 0.25
-wpn_vintorez_up                         = 0.20
-wpn_fort_snag                           = 0.25
-wpn_ak74u_snag                          = 0.25
-wpn_pkm_zulus                           = 0.20
-wpn_sig550_luckygun						= 0.20
-wpn_ak74u_m1							= 0.15
-wpn_desert_eagle_m1						= 0.10
-wpn_vintorez_coll						= 0.10
-wpn_l85_m2								= 0.15
-wpn_gauss_m1							= 0.05
-wpn_ak47								= 0.05
+wpn_walther_up2							= 0.15
+wpn_colt1911_up2                        = 0.15
+wpn_fort_up                             = 0.15
+wpn_g36_up2                             = 0.125
+wpn_sig550_up2                          = 0.125
+wpn_ak74u_m1							= 0.125
+wpn_l85_m2								= 0.10
+wpn_vintorez_up                         = 0.10
+wpn_wincheaster1300_trapper				= 0.10
+wpn_sig550_luckygun						= 0.075
+wpn_desert_eagle_m1						= 0.075
+wpn_pkm_zulus                           = 0.05
+wpn_vintorez_coll						= 0.05
+wpn_gauss_m1							= 0.025
+wpn_ak47								= 0.025
 
 ;List of inventory boxes to exclude from random stashes
 [ignore_boxes]
@@ -174,8 +173,8 @@ bar_arena_inventory_box_2
 
 ;Stashes self-renewing
 [renewing]
-time_max = 720
-time_max = 2160
-count_min = 5
-count_max = 15
-chance = 1
+time_min = 240 ; 4h
+time_max = 600 ; 10h
+count_min = 4
+count_max = 10
+chance = 0.75
