@@ -86,7 +86,7 @@ All notable changes to this project will be documented in this file.
 - Fixed excess whisper ambient in `l11_pripyat.ltx` and `pripyat.ltx`
 - Corrected the Fast Travel points names at Generators
 - Fixed `relocate_loot` function in `sim_squad_offline_combat.script`
-- Made supplies of ecolog explorer guards more lore-friendly
+- Made supplies of ecolog explorer guards and `ecolog_loadout` more lore-friendly
 - Added missing option check to `sim_squad_offline_combat.script`
 - Fixed saving of artefacts condition
 - Refactored the bone fix code in `bind_artefact.script` (mostly from CoC 1.5)
