@@ -915,7 +915,7 @@
           		<!-- Ecologist Trader -->
 			
 	<specific_character id="sim_default_ecolog_trader" team_default = "1">
-    <name>GENERATE_NAME_stalker</name>
+    <name>GENERATE_NAME_science</name>
     <icon>ui_inGame2_neutral_2</icon>
     <map_icon x="1" y="0"></map_icon>
     <bio>ќпытный сталкер. ƒетальна¤ информаци¤ отсутствует.</bio>
@@ -947,7 +947,7 @@
 		<!-- Ecologist Mechanic	-->
 		
   	<specific_character id="sim_default_ecolog_mechanic" team_default = "1">
-    <name>GENERATE_NAME_stalker</name>
+    <name>GENERATE_NAME_science</name>
     <icon>ui_inGame2_neutral_2</icon>
     <map_icon x="1" y="0"></map_icon>
     <bio>ќпытный сталкер. ƒетальна¤ информаци¤ отсутствует.</bio>
@@ -980,7 +980,7 @@
 	          		<!-- Ecologist Barmen -->
 			
 	<specific_character id="sim_default_ecolog_barmen" team_default = "1">
-    <name>GENERATE_NAME_stalker</name>
+    <name>GENERATE_NAME_science</name>
     <icon>ui_inGame2_neutral_2</icon>
     <map_icon x="1" y="0"></map_icon>
     <bio>ќпытный сталкер. ƒетальна¤ информаци¤ отсутствует.</bio>
@@ -1011,7 +1011,7 @@
 					<!-- Ecologist Medik -->
 			
 	<specific_character id="sim_default_ecolog_medik" team_default = "1">
-    <name>GENERATE_NAME_stalker</name>
+    <name>GENERATE_NAME_science</name>
     <icon>ui_inGame2_neutral_2</icon>
     <map_icon x="1" y="0"></map_icon>
     <bio>ќпытный сталкер. ƒетальна¤ информаци¤ отсутствует.</bio>
