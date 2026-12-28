@@ -5,61 +5,34 @@ All notable changes to this project will be documented in this file.
 ## [1.6.0] - Unreleased
 
 ### Features
-- Now Guide's job as a full-fledged job
 - Added the Artifact Merger item. Look for this item at the Military Outpost in Cordon after disabling the Brain Scorcher
 - Added the Returner item, allowing players to mark a position and teleport back to it instead of save/load. Look for this item at the Abandoned Lab in Generators
 - Added the Safety regulations item to Lab X-18. Allows you speed up the psi-helmet calibration
 - Added a new type of news to Dynamic News: "Zone State"
 - Extended Hand radio item! Can be used to issue commands to a military helicopter after attacking a stalker or a mutant.
 - Added food degradation (with option, false by default) and Food analyzer item at the Vehicle Station in Cordon
-- Added "Show guide job message" option
 - The Artifact degradation feature has been fixed and refined
 - Added Tiss S12 weapon (special thanks to the OLR 3.0 mod for the idea!)
 - Added controller with zombies squad
-- Added Trapper's weapon to stashes
 - Added amount and chance options to Offline Combat feature
-- Restored grass densitiy and grass distance options
+- Restored grass density and grass distance options
 - Reworked squad migration
-- Restored unique names for Ecologist NPCs
-- Improved, fixed and optimizated S.W.T.C Call of Chernobyl shaders
+- Improved, fixed and optimized S.W.T.C Call of Chernobyl shaders
 
 ### Improvements
-- Added `1.25` as factor into population factors
-- Added `army` and `bandit` to `gar_smart_terrain_1_7` smart props
-- Added "Items received" string
-- Returned a bandit squads to Dead City
-- Improved the counter calculation code in case of combat between a smart and map squads
-- Returned original Call of Pripyat night visions
-- Improved night-time NPC reaction to the player and companions flashlights
-- Balanced all teleporting time of the level changers to/from Radar
-- Reduced the cost of the second player name change (from 15,000 RU to 10,000 RU)
-- Added duplication check to the first and last name generation logic
 - Rebalanced chances of getting artifacts from corpses
-- Added check for counter doublication of a victim squad in `sim_squad_offline_combat.script`
 - Removed smart combats, added min-max to distance of map combats due to a "corpse apocalypse"
 - Extended power handicap multipliers of Offline Combats
 - Corrected delay of angry stash owner message in Dynamic News
 - Disabled Pripyat's psy zone and disabled the level changers to/from Jupiter
 - Added `se_obj_on_before_release` callback to `axr_companions.script`
 - Removed randomization from the delay of angry stash owner message in Dynamic News
-- Removed "in combat" state from undisguising
-- Decreased cost of `p90` in `ecolog_loadout`
 - Added animation to the enemy mini map spot (like in SoC)
 - Changed default value of the `squad_stay_point_hours` option to 24
 - Refactored the adding/deleting code to online tables in `db.script`
-- Refactored local fields in `level_weathers.script`
-- Extended rank-based weapon list of find weapon tasks
-- Disabled player movement slowdown caused by acidic and thermal anomalies
-- Improved the map spot of squad leader message
-- Increased reputation for completing a bounty hunt peacefully from 20 to 100
 - Small refactoring of the NPC spawn code for Survival mode
-- Added fallout skip message after level change
-- Refactored `get_option` function in `axr_main_options.script`
 - Removed fake Zulu's PKM model from the tower
-- Imporved a code of `sim_squad_offline_combat.script`
-- Refactored `WeatherManager:get_period_with_prob` method
 - Extended values of the Squad migration option
-- Balanced stashes renewing
 - Removed unused waterfall texture calculations from the R3 rain patch shader
 - Removed redundant calculations from water distortion shaders
 - Removed unused normal unpacking from the water distortion vertex shader
@@ -69,42 +42,19 @@ All notable changes to this project will be documented in this file.
 - Improved headers and сore definitions in shaders
 
 ### Fixes
-- Refactored the code of Fast Travel options
-- Fixed the probabilities calculation in the `WeatherManager:get_period_with_prob` method
-- Refactored code of the `try_remove_stash` function in `itms_manager.script`
-- Added Clear Sky's exo and scientific outfits to the faction trader
 - Added a code to `se_obj_cache`es of Offline Combats and `axr_companions.script` to exclude a "ghost" objects from them
-- Fixed LUA error: _g.script:1751: attempt to concatenate local 's' (a nil value)
-- Added `actor_hand_radio` and `wpn_ak74_m1` to `ignore_sections` in `xr_corpse_detection.ltx`
 - Fixed missing delay in `news_helper.give_news` function
 - Added the Brain Scorcher maintenance to the X19's psy zone
 - Added missing artifacts to dead NPC loot
-- Added missing `ston_megabrick_iov_bump` bump map
 - Fixed LUA error: sim_squad_offline_combat.script:524: attempt to index upvalue 'se_obj_cache' (a nil value)
 - Improved working with `se_obj_cache` in `sim_squad_offline_combat.script` to prevent `[error][ 87]`
 - Added additional checks to `is_item_valid` function in `sim_squad_offline_combat.script`
-- Fixed excess whisper ambient in `l11_pripyat.ltx` and `pripyat.ltx`
 - Corrected the Fast Travel points names at Generators
 - Fixed `relocate_loot` function in `sim_squad_offline_combat.script`
-- Made supplies of ecolog explorer guards and `ecolog_loadout` more lore-friendly
-- Added missing option check to `sim_squad_offline_combat.script`
 - Fixed saving of artefacts condition
 - Refactored the bone fix code in `bind_artefact.script` (mostly from CoC 1.5)
-- Added `ecolog` to `loot_mutant_communities` section in `xr_corpse_detection.ltx`
-- Added check on `loot_mutant_communities` from `xr_corpse_detection.ltx` to Offline Combats
-- Fixed delays of angry stash owner message and response in Dynamic News
-- Fixed usages of `save_state` callback in binder scripts
 - Fixed the trading of borrowed items
-- Fixed fallout skip by level changing
-- Fixed the controller melee attack when hit by the player from a distance
-- Fixed adding unique weapons to stashes
 - Fixed missing particles of the last antenna at the Radar
-- Fixed incorrect usage of the `r_value` function with numeric values
-- Added tasks check to `update_queue` function in `sim_squad_offline_combat.script`
-- Fixed incorrect pre cataclysm weather
-- Fixed night skybox mismatch between default and subperiod weather
-- Fixed a conflict between the actor's disguise comminity and assault task status checks
-- Fixed incorrect `time_min` string in `renewing` section in `coc_treasure_manager.ltx`
 - Fixed missing texture references in the R1 water shader
 - Fixed steep parallax calculations in R2/R3 to prevent invalid smoothstep ranges and division by zero
 - Fixed incorrect water reflection factor calculations in R2/R3
@@ -113,20 +63,16 @@ All notable changes to this project will be documented in this file.
 - Fixed `common_functions.h` in R3 `shaders`
 
 ### Optimization
-- Memoized time functions: `get_time_days`, `get_time_hours`, `get_time_minutes` and `get_time_factor`
-- Made `npc_on_update` callback sliced
 - Refactored debug mode of `sound_ambient.script`
-- Optimized `get_option` function in `axr_main_options.script`
 - Optimized detail distance calculations by removing unnecessary square root operations
 - Optimized water reflection and Fresnel calculations
-- Optimizerain wet-surface shaders (R2/R3/R4)
+- Optimized rain wet-surface shaders (R2/R3/R4)
 - Optimized the R2 and R3 bloom
 - Optimized parallax surface loader in `sload.h` (R2/R3/R4)
 - Optimized and `common_functions.h` in R3 `shaders`
 
 ### Framework
 - Added `se_obj_cache` class to work with a cached `se_obj`ects
-- Added `se_stalker_on_unregister`, `se_monster_on_unregister` and `se_item_on_unregister` callbacks to `axr_main.script`
 - Removed obsolete `actor_on_slicing_update`, `squad_on_slicing_update` and `monster_on_slicing_update` callbacks
 - Added `create_item_se` function to `_g.script`
 - Added `is_to_release` function to `safe_release_manager.script`
@@ -137,10 +83,80 @@ All notable changes to this project will be documented in this file.
 - Added `hide_actor_menu` and `get_nearest_anomaly` functions to `utils.script`
 - Added `IsFood` function to `_g.script`
 - Added `game_timers.script` to provide savable in-game timers (from RMA Shadows Addon)
-- Added an index as a return value to `random_in_itable` function in `utils.script`
 - Added `reaching_target` method to `sim_squad_scripted` class in `sim_squad_scripted.script`
 - Added `get_list_option` function to `axr_main_options.script` and `_g.script` (as an alias)
 - Added `def_value` parameter to `get_option` function in `axr_main_options.script`
+
+## [1.5.6] - 2026-12-25
+
+### Features
+- Now Guide's job as a full-fledged job
+- Added "Show guide job message" option
+- Added Trapper's weapon to stashes
+- Restored unique names for Ecologist NPCs
+
+### Improvements
+- Added `1.25` as factor into population factors
+- Added `army` and `bandit` to `gar_smart_terrain_1_7` smart props
+- Added "Items received" string
+- Returned a bandit squads to Dead City
+- Improved the counter calculation code in case of combat between a smart and map squads
+- Returned original Call of Pripyat night visions
+- Improved night-time NPC reaction to the player and companions flashlights
+- Reduced the cost of the second player name change (from 15,000 RU to 10,000 RU)
+- Added duplication check to the first and last name generation logic
+- Added check for counter doublication of a victim squad in `sim_squad_offline_combat.script`
+- Balanced all teleporting time of the level changers to/from Radar
+- Added "group_id is not equal to 65535" checks to `ReportDeathByOfflineCombat` method in `DynamicNewsManager`
+- Removed "in combat" state from undisguising
+- Decreased cost of `p90` in `ecolog_loadout`
+- Refactored local fields in `level_weathers.script`
+- Extended rank-based weapon list of find weapon tasks
+- Disabled player movement slowdown caused by acidic and thermal anomalies
+- Improved the map spot of squad leader message
+- Increased reputation for completing a bounty hunt peacefully from 20 to 100
+- Added fallout skip message after level change
+- Refactored `get_option` function in `axr_main_options.script`
+- Imporved a code of `sim_squad_offline_combat.script`
+- Refactored `WeatherManager:get_period_with_prob` method
+- Balanced stashes renewing
+
+### Fixes
+- Refactored the code of Fast Travel options
+- Fixed the probabilities calculation in the `WeatherManager:get_period_with_prob` method
+- Refactored code of the `try_remove_stash` function in `itms_manager.script`
+- Added Clear Sky's exo and scientific outfits to the faction trader
+- Fixed LUA error: _g.script:1751: attempt to concatenate local 's' (a nil value)
+- Added `actor_hand_radio` and `wpn_ak74_m1` to `ignore_sections` in `xr_corpse_detection.ltx`
+- Added missing `ston_megabrick_iov_bump` bump map
+- Fixed excess whisper ambient in `l11_pripyat.ltx` and `pripyat.ltx`
+- Made supplies of ecolog explorer guards and `ecolog_loadout` more lore-friendly
+- Added missing option check to `sim_squad_offline_combat.script`
+- Added `ecolog` to `loot_mutant_communities` section in `xr_corpse_detection.ltx`
+- Added check on `loot_mutant_communities` from `xr_corpse_detection.ltx` to Offline Combats
+- Fixed delays of angry stash owner message and response in Dynamic News
+- Fixed usages of `save_state` callback in binder scripts
+- Fixed fallout skip by level changing
+- Fixed the controller melee attack when hit by the player from a distance
+- Reverted distance calculation improvement of Offline Combats
+- Added a code to Offline Combats to exclude working with "ghost" objects
+- Fixed adding unique weapons to stashes
+- Fixed incorrect usage of the `r_value` function with numeric values
+- Added tasks check to `update_queue` function in `sim_squad_offline_combat.script`
+- Fixed incorrect pre cataclysm weather
+- Fixed night skybox mismatch between default and subperiod weather
+- Fixed a conflict between the actor's disguise comminity and assault task status checks
+- Fixed incorrect `time_min` string in `renewing` section in `coc_treasure_manager.ltx`
+
+### Optimization
+- Memoized time functions: `get_time_days`, `get_time_hours`, `get_time_minutes` and `get_time_factor`
+- Made `npc_on_update` callback sliced
+- Optimized `get_option` function in `axr_main_options.script`
+
+### Framework
+- Added `se_stalker_on_unregister` and `se_monster_on_unregister` callbacks into `axr_main.script`
+- Added `se_item_on_unregister` callback into `axr_main.script`
+- Added an index as a return value to `random_in_itable` function in `utils.script`
 
 ## [1.5.5] - 2026-10-26
 
