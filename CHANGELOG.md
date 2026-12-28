@@ -61,6 +61,7 @@ All notable changes to this project will be documented in this file.
 - Fixed the R2 and R3 bloom
 - Fixed parallax surface loader in `sload.h` (R2/R3/R4)
 - Fixed `common_functions.h` in R3 `shaders`
+- Fixed packet payload size calculation and undefined variable error in `stpk_utils.script`
 
 ### Optimization
 - Refactored debug mode of `sound_ambient.script`

@@ -150,7 +150,7 @@ function get_object_data(sobj)
 		["Z_TORRID"] = this.get_anom_zone_data
 	}
 	local class = system_ini():r_string_ex(sobj:section_name(),"class")
-	if (class == nil or class == "") then 
+	if (class == nil or class == STR_EMPTY) then 
 		return 
 	end 
 	
@@ -288,7 +288,7 @@ function set_object_data(t,sobj)
 		["Z_TORRID"] = this.set_anom_zone_data
 	}
 	local class = system_ini():r_string_ex(sobj:section_name(),"class")
-	if (class == nil or class == "") then 
+	if (class == nil or class == STR_EMPTY) then 
 		return 
 	end 
 	
@@ -377,7 +377,7 @@ function set_squad_data(t,sobj)
 		stpk:w_begin(0)
 		stpk_utils.fill_cse_alife_object_properties_packet(t,stpk)
 		stpk_utils.fill_cse_alife_online_offline_group_properties_packet(t,stpk)
-		local size = stpk:w_tell()
+		local size = stpk:w_tell() - 2
 		stpk:r_seek(2)
 		
 		sobj:STATE_Read(stpk,size)
@@ -407,7 +407,7 @@ function set_weapon_data(t,sobj)
 		stpk_utils.fill_cse_visual_properties_packet(t,stpk)
 		stpk_utils.fill_cse_alife_item_properties_packet(t,stpk)
 		stpk_utils.fill_cse_alife_item_weapon_properties_packet(t,stpk)
-		local size = stpk:w_tell()
+		local size = stpk:w_tell() - 2
 		stpk:r_seek(2)
 		
 		sobj:STATE_Read(stpk,size)
@@ -435,7 +435,7 @@ function set_item_data(t,sobj)
 		stpk_utils.fill_cse_alife_object_properties_packet(t,stpk)
 		stpk_utils.fill_cse_visual_properties_packet(t,stpk)
 		stpk_utils.fill_cse_alife_item_properties_packet(t,stpk)
-		local size = stpk:w_tell()
+		local size = stpk:w_tell() - 2
 		stpk:r_seek(2)
 		
 		sobj:STATE_Read(stpk,size)
@@ -465,7 +465,7 @@ function set_ammo_data(t,sobj)
 		stpk_utils.fill_cse_visual_properties_packet(t,stpk)
 		stpk_utils.fill_cse_alife_item_properties_packet(t,stpk)
 		stpk:w_u16(t.ammo_left)
-		local size = stpk:w_tell()
+		local size = stpk:w_tell() - 2
 		stpk:r_seek(2)
 		
 		sobj:STATE_Read(stpk,size)
@@ -494,7 +494,7 @@ function set_inv_box_data(t,sobj)
 		stpk_utils.fill_cse_alife_object_properties_packet(t,stpk)
 		stpk_utils.fill_cse_visual_properties_packet(t,stpk)
 		stpk_utils.fill_cse_alife_inventory_box_properties_packet(t,stpk)
-		local size = stpk:w_tell()
+		local size = stpk:w_tell() - 2
 		stpk:r_seek(2)
 		
 		sobj:STATE_Read(stpk,size)
@@ -524,7 +524,7 @@ function set_item_document_data(t,sobj)
 		stpk_utils.fill_cse_visual_properties_packet(t,stpk)
 		stpk_utils.fill_cse_alife_item_properties_packet(t,stpk)
 		stpk:w_stringZ(t.info_portion)
-		local size = stpk:w_tell()
+		local size = stpk:w_tell() - 2
 		stpk:r_seek(2)
 		
 		sobj:STATE_Read(stpk,size)
@@ -559,7 +559,7 @@ function set_item_pda_data(t,sobj)
 		stpk:w_u16(t.original_owner)
 		stpk:w_stringZ(t.specific_character)
 		stpk:w_stringZ(t.info_portion)
-		local size = stpk:w_tell()
+		local size = stpk:w_tell() - 2
 		stpk:r_seek(2)
 		
 		sobj:STATE_Read(stpk,size)
@@ -594,7 +594,7 @@ function set_actor_data(t,sobj)
 		stpk_utils.fill_cse_ph_skeleton_properties_packet(t,stpk)
 		stpk_utils.fill_cse_alife_creature_actor_properties_packet(t,stpk)
 		stpk_utils.fill_se_actor_properties_packet(t,stpk)
-		local size = stpk:w_tell()
+		local size = stpk:w_tell() - 2
 		stpk:r_seek(2)
 		
 		sobj:STATE_Read(stpk,size)
@@ -631,7 +631,7 @@ function set_stalker_data(t,sobj)
 		stpk_utils.fill_cse_alife_human_abstract_properties_packet(t,stpk)
 		stpk_utils.fill_cse_ph_skeleton_properties_packet(t,stpk)
 		stpk_utils.fill_se_stalker_properties_packet(t,stpk)
-		local size = stpk:w_tell()
+		local size = stpk:w_tell() - 2
 		stpk:r_seek(2)
 		
 		sobj:STATE_Read(stpk,size)
@@ -664,7 +664,7 @@ function set_monster_data(t,sobj)
 		stpk_utils.fill_cse_alife_monster_abstract_properties_packet(t,stpk)
 		stpk_utils.fill_cse_ph_skeleton_properties_packet(t,stpk)
 		stpk_utils.fill_se_monster_properties_packet(t,stpk)
-		local size = stpk:w_tell()
+		local size = stpk:w_tell() - 2
 		stpk:r_seek(2)
 		
 		sobj:STATE_Read(stpk,size)
@@ -695,7 +695,7 @@ function set_smart_cover_data(t,sobj)
 		stpk_utils.fill_cse_shape_properties_packet(t,stpk)
 		stpk_utils.fill_cse_smart_cover_properties_packet(t,stpk)
 		stpk_utils.fill_se_smart_cover_properties_packet(t,stpk)
-		local size = stpk:w_tell()
+		local size = stpk:w_tell() - 2
 		stpk:r_seek(2)
 		
 		sobj:STATE_Read(stpk,size)
@@ -736,7 +736,7 @@ function set_climable_data(t,sobj)
 		stpk_utils.fill_cse_alife_object_properties_packet(t,stpk)
 		stpk_utils.fill_cse_shape_properties_packet(t,stpk)
 		stpk_utils.fill_cse_alife_object_climable_properties_packet(t,stpk)
-		local size = stpk:w_tell()
+		local size = stpk:w_tell() - 2
 		stpk:r_seek(2)
 		
 		sobj:STATE_Read(stpk,size)
@@ -769,7 +769,7 @@ function set_heli_data(t,sobj)
 		stpk_utils.fill_cse_motion_properties_packet(t,stpk)
 		stpk_utils.fill_cse_ph_skeleton_properties_packet(t,stpk)
 		stpk_utils.fill_cse_alife_helicopter_properties_packet(t,stpk)
-		local size = stpk:w_tell()
+		local size = stpk:w_tell() - 2
 		stpk:r_seek(2)
 		
 		sobj:STATE_Read(stpk,size)
@@ -819,7 +819,7 @@ function set_lamp_data(t,sobj)
 		stpk_utils.fill_cse_visual_properties_packet(t,stpk)
 		stpk_utils.fill_cse_ph_skeleton_properties_packet(t,stpk)
 		stpk_utils.fill_cse_alife_object_hanging_lamp_properties_packet(t,stpk)
-		local size = stpk:w_tell()
+		local size = stpk:w_tell() - 2
 		stpk:r_seek(2)
 		
 		sobj:STATE_Read(stpk,size)
@@ -850,7 +850,7 @@ function set_physic_data(t,sobj)
 		stpk_utils.fill_cse_visual_properties_packet(t,stpk)
 		stpk_utils.fill_cse_ph_skeleton_properties_packet(t,stpk)
 		stpk_utils.fill_cse_alife_object_physic_properties_packet(t,stpk)
-		local size = stpk:w_tell()
+		local size = stpk:w_tell() - 2
 		stpk:r_seek(2)
 		
 		sobj:STATE_Read(stpk,size)
@@ -879,7 +879,7 @@ function set_space_restrictor_data(t,sobj)
 		stpk_utils.fill_cse_alife_object_properties_packet(t,stpk)
 		stpk_utils.fill_cse_shape_properties_packet(t,stpk)
 		stpk_utils.fill_cse_alife_space_restrictor_properties_packet(t,stpk)
-		local size = stpk:w_tell()
+		local size = stpk:w_tell() - 2
 		stpk:r_seek(2)
 		
 		sobj:STATE_Read(stpk,size)
@@ -915,7 +915,7 @@ function set_anom_zone_data(t,sobj)
 		stpk_utils.fill_cse_alife_custom_zone_properties_packet(t,stpk)
 		stpk_utils.fill_cse_alife_anomalous_zone_properties_packet(t,stpk)
 		stpk_utils.fill_se_zone_anom_properties_packet(t,stpk)
-		local size = stpk:w_tell()
+		local size = stpk:w_tell() - 2
 		stpk:r_seek(2)
 		
 		sobj:STATE_Read(stpk,size)
@@ -955,7 +955,7 @@ function set_visual_zone_data(t,sobj)
 		stpk_utils.fill_cse_visual_properties_packet(t,stpk)
 		stpk_utils.fill_cse_alife_zone_visual_properties_packet(t,stpk)
 		stpk_utils.fill_se_zone_visual_properties_packet(t,stpk)
-		local size = stpk:w_tell()
+		local size = stpk:w_tell() - 2
 		stpk:r_seek(2)
 		
 		sobj:STATE_Read(stpk,size)
@@ -988,7 +988,7 @@ function set_level_changer_data(t,sobj)
 		stpk_utils.fill_cse_alife_space_restrictor_properties_packet(t,stpk)
 		stpk_utils.fill_cse_alife_level_changer_properties_packet(t,stpk)
 		stpk_utils.fill_se_level_changer_properties_packet(t,stpk)
-		local size = stpk:w_tell()
+		local size = stpk:w_tell() - 2
 		stpk:r_seek(2)
 		
 		sobj:STATE_Read(stpk,size)
@@ -1012,11 +1012,11 @@ function get_item_update_data(sobj)
 		if (t.upd_num_items > 0) then
 			t.upd_ph_force = read_chunk(uppk, 3, "s32")
 			t.upd_ph_torque = read_chunk(uppk, 3, "s32")
-			t.upd_ph_position = read_chunk(uppk, 3, "float")
-			t.upd_ph_rotation = read_chunk(uppk, 4, "float")
+			t.upd_ph_position = read_chunk(uppk, 3, STR_FLOAT)
+			t.upd_ph_rotation = read_chunk(uppk, 4, STR_FLOAT)
 			if bit_and(t.upd_num_items, 64) == 0 then
 				if uppk:r_elapsed() >= 12 then
-					t.upd_ph_angular_vel = read_chunk(uppk, 3, "float")
+					t.upd_ph_angular_vel = read_chunk(uppk, 3, STR_FLOAT)
 				else
 					printf("cse_alife_item::update_read => cannot read 'upd:ph_angular_vel'")
 					return
@@ -1024,7 +1024,7 @@ function get_item_update_data(sobj)
 			end
 			if bit_and(t.upd_num_items, 128) == 0 then
 				if uppk:r_elapsed() >= 12 then
-					t.upd_ph_linear_vel = read_chunk(uppk, 3, "float")
+					t.upd_ph_linear_vel = read_chunk(uppk, 3, STR_FLOAT)
 				else
 					printf("cse_alife_item::update_read => cannot read 'upd:ph_linear_vel'")
 					return
@@ -1049,10 +1049,10 @@ function set_item_update_data(t,sobj)
 			if t.upd_num_items ~= 0 then
 				write_chunk(uppk, t.upd_ph_force, "s32")
 				write_chunk(uppk, t.upd_ph_torque, "s32")
-				write_chunk(uppk, t.upd_ph_position, "float")
-				write_chunk(uppk, t.upd_ph_rotation, "float")
-				write_chunk(uppk, t.upd_ph_angular_vel, "float")
-				write_chunk(uppk, t.upd_ph_linear_vel, "float")
+				write_chunk(uppk, t.upd_ph_position, STR_FLOAT)
+				write_chunk(uppk, t.upd_ph_rotation, STR_FLOAT)
+				write_chunk(uppk, t.upd_ph_angular_vel, STR_FLOAT)
+				write_chunk(uppk, t.upd_ph_linear_vel, STR_FLOAT)
 				if t.upd_cse_alife_item__marker_one ~= nil then
 					uppk:w_u8(t.upd_cse_alife_item__marker_one)
 				end
@@ -1061,7 +1061,7 @@ function set_item_update_data(t,sobj)
 		if (t.upd_torch_flags) then
 			uppk:w_u8(t.upd_torch_flags)
 		end
-		local size = uppk:w_tell()
+		local size = uppk:w_tell() - 2
 		uppk:r_seek(2)
 		sobj:UPDATE_Read(uppk,size)
 	end
@@ -1072,31 +1072,33 @@ end
 
 -- cse_abstract_properties
 function parse_cse_abstract_properties_packet(ret,stpk)
-    t.dummy16 = stpk:r_u16()
-    t.section_name = stpk:r_stringZ()
-    t.name = stpk:r_stringZ()
-    t.s_gameid = stpk:r_u8()
-    t.s_rp = stpk:r_u8()
-    stpk:r_vec3(t.position)
-    stpk:r_vec3(t.direction)
-    t.respawn_time = stpk:r_u16()
-    t.object_id = stpk:r_u16()
-    t.parent_id = stpk:r_u16()
-    t.phantom_id = stpk:r_u16()
-    t.s_flags = stpk:r_u16()
-    t.version = stpk:r_u16()
-    t.cse_abstract__unk1_h16 = stpk:r_u16()
-    t.script_version = stpk:r_u16()
-    t.unused = stpk:r_u16()
-    if t.unused > 0 then
-        t.extra = {}
-        for i = 1, t.unused do
-            t.extra[i] = stpk:r_u8()
+    ret.dummy16 = stpk:r_u16()
+    ret.section_name = stpk:r_stringZ()
+    ret.name = stpk:r_stringZ()
+    ret.s_gameid = stpk:r_u8()
+    ret.s_rp = stpk:r_u8()
+    ret.position = vector()
+    ret.direction = vector()
+    stpk:r_vec3(ret.position)
+    stpk:r_vec3(ret.direction)
+    ret.respawn_time = stpk:r_u16()
+    ret.object_id = stpk:r_u16()
+    ret.parent_id = stpk:r_u16()
+    ret.phantom_id = stpk:r_u16()
+    ret.s_flags = stpk:r_u16()
+    ret.version = stpk:r_u16()
+    ret.cse_abstract__unk1_h16 = stpk:r_u16()
+    ret.script_version = stpk:r_u16()
+    ret.unused = stpk:r_u16()
+    if ret.unused > 0 then
+        ret.extra = {}
+        for i = 1, ret.unused do
+            ret.extra[i] = stpk:r_u8()
         end
     end
-    t.spawn_id = stpk:r_u16()
-    t.extended_size = stpk:r_u16()
-    return t
+    ret.spawn_id = stpk:r_u16()
+    ret.extended_size = stpk:r_u16()
+    return ret
 end
 
 function fill_cse_abstract_properties_packet(ret,stpk)
@@ -1708,7 +1710,7 @@ end
 
 function fill_se_level_changer_properties_packet(ret,stpk)
 	stpk:w_bool(ret.enabled or true)
-	stpk:w_stringZ(ret.hint or "")
+	stpk:w_stringZ(ret.hint or STR_EMPTY)
 	stpk:w_u16(ret.se_level_changer_save_marker or 0)
 end
 
@@ -1827,10 +1829,10 @@ function fill_cse_alife_online_offline_group_properties_packet(ret,stpk)
 	write_chunk(stpk, ret.members, "u16")
 
 	--if ret.current_target_id ~= nil then
-		stpk:w_stringZ(ret.current_target_id or "nil")
-		stpk:w_stringZ(ret.respawn_point_id or "nil")
-		stpk:w_stringZ(ret.respawn_point_prop_section or "nil")
-		stpk:w_stringZ(ret.smart_id or "nil")
+		stpk:w_stringZ(ret.current_target_id or STR_NIL)
+		stpk:w_stringZ(ret.respawn_point_id or STR_NIL)
+		stpk:w_stringZ(ret.respawn_point_prop_section or STR_NIL)
+		stpk:w_stringZ(ret.smart_id or STR_NIL)
 		stpk:w_u16(ret.sim_squad_scripted_save_marker or 0)
 	--end
 end
@@ -1974,11 +1976,11 @@ function read_chunk(stpk, length, c_type)
 			tab[i] = stpk:r_u32()
 		elseif c_type == "s32" then
 			tab[i] = stpk:r_s32()
-		elseif c_type == "float" then
+		elseif c_type == STR_FLOAT then
 			tab[i] = stpk:r_float()
-		elseif c_type == "string" then
+		elseif c_type == STR_STRING then
 			tab[i] = stpk:r_stringZ()
-		elseif c_type == "bool" then
+		elseif c_type == STR_BOOL then
 			tab[i] = stpk:r_bool()
 		end
 	end
@@ -1997,11 +1999,11 @@ function write_chunk(stpk, tab, c_type)
 			stpk:w_u32(v)
 		elseif c_type == "s32" then
 			stpk:w_s32(v)
-		elseif c_type == "float" then
+		elseif c_type == STR_FLOAT then
 			stpk:w_float(v)
-		elseif c_type == "string" then
+		elseif c_type == STR_STRING then
 			stpk:w_stringZ(v)
-		elseif c_type == "bool" then
+		elseif c_type == STR_BOOL then
 			stpk:w_bool(v)
 		end
 	end
