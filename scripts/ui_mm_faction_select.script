@@ -1208,23 +1208,28 @@ function faction_ui:LoadLoadout (rand)
 		if ini:section_exist(id) then
 			local t = alun_utils.str_explode(value,STR_COMMA)
 			if (t[1] == STR_FALSE) then
-				for i=1,tonumber(t[2]) do
+				for j=1,tonumber(t[2]) do
 					self.table_inv[#self.table_inv + 1] = { ["name"] = id , ["points"] = 0 }
 				end
 			elseif (t[1] == STR_TRUE) then
-				for i=1,tonumber(t[2]) do
-					self.table_loadout[#self.table_loadout + 1] = { ["name"] = id ,  ["points"] = tonumber(t[3]) }
+				local inv_name = game.translate_string(ini:r_string_ex(id, "inv_name") or id)
+				for j=1,tonumber(t[2]) do
+					self.table_loadout[#self.table_loadout + 1] = {
+						["name"] = id,
+						["inv_name"] = inv_name,
+						["points"] = tonumber(t[3]) or 0
+					}
 				end
 			end
 		end
 	end
-	
-	-- Sort by points and names
+
+	-- Sort by points and inventory name
 	table.sort(self.table_loadout, function(a, b)
 		if (a.points ~= b.points) then
 			return (a.points < b.points)
 		end
-		return (a.name < b.name)
+		return (a.inv_name < b.inv_name)
 	end)
 	
 	-- Update
