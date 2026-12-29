@@ -1219,6 +1219,14 @@ function faction_ui:LoadLoadout (rand)
 		end
 	end
 	
+	-- Sort by points and names
+	table.sort(self.table_loadout, function(a, b)
+		if (a.points ~= b.points) then
+			return (a.points < b.points)
+		end
+		return (a.name < b.name)
+	end)
+	
 	-- Update
 	for i = 1, #self.table_inv do
 		local _itm = set_list_text( i , self.table_inv[i].name , self.table_inv[i].points , false )
@@ -1235,22 +1243,21 @@ function faction_ui:LoadLoadout (rand)
 	end
 	
 	local indx_tbl, pick_tbl = {},{}
-	for i = 1 , self.list_loadout:GetSize() do	
-		indx_tbl[i] = i - 1
+	for i = 1 , self.list_loadout:GetSize() do
+		local _item = self.list_loadout:GetItemByIndex(i - 1)
+		if (_item and _item.points > 0) then
+			indx_tbl[#indx_tbl + 1] = _item
+		end
 	end
 		
-	while (#indx_tbl > 1) do
+	while (#indx_tbl > 0) do
 		local j = math.random(#indx_tbl)
-		local k = indx_tbl[j]
+		pick_tbl[#pick_tbl + 1] = indx_tbl[j]
 		table.remove(indx_tbl, j)
-		pick_tbl[#pick_tbl + 1] = k
 	end
 	
-	if (#pick_tbl < 1) then return end
-	
 	for i = 1, #pick_tbl do
-		local _item = self.list_loadout:GetItemByIndex(pick_tbl[i])
-		self:OnLoadoutDbClicked(_item)
+		self:OnLoadoutDbClicked(pick_tbl[i])
 	end
 end
 
