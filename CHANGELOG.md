@@ -87,6 +87,7 @@ All notable changes to this project will be documented in this file.
 - Added `reaching_target` method to `sim_squad_scripted` class in `sim_squad_scripted.script`
 - Added `get_list_option` function to `axr_main_options.script` and `_g.script` (as an alias)
 - Added `def_value` parameter to `get_option` function in `axr_main_options.script`
+- Added logging of the LuaJIT version to `_g.script`
 
 ## [1.5.6] - 2026-12-25
 

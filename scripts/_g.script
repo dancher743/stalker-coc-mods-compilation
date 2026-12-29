@@ -48,6 +48,7 @@ b_discard_settings_shown = false
 function start_game_callback()
 	math.randomseed(os.time())
 	printf("Call of Chernobyl Reforged %s",MOD_VERSION)
+	printf(jit.version)
 	if (USE_MARSHAL) then
 		printf("using marshal library")
 	end
