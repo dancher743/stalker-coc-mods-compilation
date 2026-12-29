@@ -19,6 +19,7 @@ All notable changes to this project will be documented in this file.
 - Reworked squad migration
 - Improved, fixed and optimized S.W.T.C Call of Chernobyl shaders
 - Added Silver Medallion to new game loadouts to ease early-game finances
+- Softly reworked new game loadouts
 
 ### Improvements
 - Rebalanced chances of getting artifacts from corpses
