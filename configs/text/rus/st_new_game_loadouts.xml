@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+	<string id="st_loadouts_actor_medallion_tip">
+		<text>\n%c[200,200,200,50]Данный предмет позволяет облегчить финансовое положение на старте игры.</text>
+	</string>
+</string_table>

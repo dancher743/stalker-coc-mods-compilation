@@ -1683,6 +1683,10 @@ function faction_ui:UpdateItem (item, is_item_in_inventory)
 
 	-- description
 	local desc = game.translate_string(ini:r_string_ex(item.name,"description"))
+	local tip = ini_itm:r_string_ex("tips",item.name)
+	if (tip ~= nil) then
+		desc = desc .. strtransl(tip)
+	end
 	
 	self.text_item_descr:SetText(desc)
 	self.text_item_descr:AdjustHeightToText()
