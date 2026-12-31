@@ -43,6 +43,7 @@ All notable changes to this project will be documented in this file.
 - Improved Dynamic Lighting & Emissives, Sky Rendering and Cloud Layer shaders
 - Improved headers and сore definitions in shaders
 - Added loadout items sorting by points and inventory name
+- Corrected `st_dyn_news_surge_type_fallout` string in RUS localization
 
 ### Fixes
 - Added a code to `se_obj_cache`es of Offline Combats and `axr_companions.script` to exclude a "ghost" objects from them
