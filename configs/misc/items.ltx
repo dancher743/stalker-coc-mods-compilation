@@ -1690,6 +1690,29 @@ use1_action_functor						 = actor_hand_radio.remove_heli_enemy_action_functor
 use2_functor							 = actor_hand_radio.cancel_heli_actor_enemy_functor
 use2_action_functor						 = actor_hand_radio.cancel_heli_actor_enemy_action_functor
 
+[actor_medallion]:identity_immunities
+GroupControlSection						 = spawn_group
+discovery_dependency 					 = 
+$spawn 									 = "equipment\actor_medallion"
+;$prefetch 								 = 32
+class									 = II_ATTCH
+cform									 = skeleton
+visual									 = equipments\medal_dok.ogf
+quest_item								 = false
+can_trade           					 = true
+cost               						 = 50000
+story_id								 = actor_medallion
+
+description								 = actor_medallion_desc
+inv_name								 = actor_medallion_name
+inv_name_short							 = actor_medallion_name
+
+inv_weight								 = 0.06
+inv_grid_width     						 = 1
+inv_grid_height    						 = 1
+inv_grid_x                               = 21
+inv_grid_y                               = 9
+
 [artefact_merger]:booster_script
 $spawn                                   = "equipment\artefact_merger"
 visual                                   = equipments\item_merger.ogf
@@ -1745,25 +1768,19 @@ quest_item                               = false
 use_condition                            = false
 remove_after_use                         = false
 
-[actor_medallion]:identity_immunities
-GroupControlSection						 = spawn_group
-discovery_dependency 					 = 
-$spawn 									 = "equipment\actor_medallion"
-;$prefetch 								 = 32
-class									 = II_ATTCH
-cform									 = skeleton
-visual									 = equipments\medal_dok.ogf
-quest_item								 = false
-can_trade           					 = true
-cost               						 = 50000
-story_id								 = actor_medallion
-
-description								 = actor_medallion_desc
-inv_name								 = actor_medallion_name
-inv_name_short							 = actor_medallion_name
-
-inv_weight								 = 0.06
-inv_grid_width     						 = 1
-inv_grid_height    						 = 1
-inv_grid_x                               = 21
-inv_grid_y                               = 9
+[anomaly_disintegrator]:booster_script
+$spawn                                   = "equipment\anomaly_disintegrator"
+visual                                   = dynamics\equipments\quest\scanner_artefact.ogf
+cost                                     = 0
+inv_name                                 = anomaly_disintegrator_name
+inv_name_short                           = anomaly_disintegrator_name
+description                              = anomaly_disintegrator_desc
+inv_weight                               = 2
+inv_grid_width                           = 1
+inv_grid_height                          = 2
+inv_grid_x                               = 1
+inv_grid_y                               = 11
+can_trade                                = false
+quest_item                               = false
+use_condition                            = false
+remove_after_use                         = false
