@@ -207,4 +207,11 @@
 	<string id="actor_medallion_desc">
 		<text>Фамильный медальон из чистого серебра, который можно продать за 50000 рублей.</text>
 	</string>
+	
+	<string id="st_anomaly_disintegrator_name">
+		<text>Дезинтегратор аномалий</text>
+	</string>
+	<string id="st_anomaly_disintegrator_desc">
+		<text>Экспериментальный прибор, способный нейтрализовать динамическую аномалию в радиусе 10 м. Против крупных статичных аномальных полей устройство бессильно.</text>
+	</string>
 </string_table>

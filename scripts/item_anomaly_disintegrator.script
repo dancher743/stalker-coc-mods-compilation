@@ -1,0 +1,29 @@
+--
+-- Anomaly Disintegrator item
+-- Implementation: Dancher
+--
+
+local item_section = "anomaly_disintegrator"
+local range = 10
+
+local function actor_on_item_use(obj)
+	if (obj:section() ~= item_section) then
+		return
+	end
+
+	local nearest_anomaly = drx_da_main.get_nearest_anomaly(db.actor:position(), range)
+
+	if not (nearest_anomaly) then
+		return
+	end
+
+	drx_da_main.enable_anomaly(nearest_anomaly, false)
+
+	xr_effects.disable_actor_nightvision()
+	level.add_pp_effector("teleport.ppe", 2009, false)
+	xr_sound.play_sound_by_path("anomaly\\teleport_work_1", false)
+end
+
+function on_game_start()
+	RegisterScriptCallback("actor_on_item_use", actor_on_item_use)
+end

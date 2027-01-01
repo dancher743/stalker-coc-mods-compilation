@@ -883,3 +883,92 @@ function on_game_start( )
 end
 
 -- \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+
+
+-- ////////////////////////////////////////////////////////////////////////////////////////////////
+--
+-- Added by Dancher
+--
+-- ------------------------------------------------------------------------------------------------
+
+function get_nearest_anomaly(position, range)
+	local level_name = level.name()
+	if (not level_name) or (level_name == STR_EMPTY) then
+		return nil
+	end
+
+	local smart_list = alun_utils.collect_section(ini, level_name)
+	if (not smart_list) or (#smart_list < 1) then
+		return nil
+	end
+
+	local anomaly_max_number = ini:r_float_ex("field_properties", "anomaly_max_number") or 0
+	if anomaly_max_number < 1 then
+		return nil
+	end
+
+	local max_dist_sqr = range * range
+	local nearest_anomaly = nil
+
+	for _, smart_name in pairs(smart_list) do
+		for j = 1, anomaly_max_number do
+			if utils.load_var(db.actor, strformat("drx_da_anom_active_%s_%s", smart_name, j), false) == true then
+				local anom_id = utils.load_var(db.actor, strformat("drx_da_anom_id_%s_%s", smart_name, j), nil)
+				if anom_id then
+					local anom_obj = level.object_by_id(anom_id)
+					if anom_obj then
+						local dist_sqr = position:distance_to_sqr(anom_obj:position())
+						if dist_sqr <= max_dist_sqr then
+							max_dist_sqr = dist_sqr
+							nearest_anomaly = anom_obj
+						end
+					end
+				end
+			end
+		end
+	end
+
+	return nearest_anomaly
+end
+
+function enable_anomaly(anom_obj, is_enabled)
+	if not (anom_obj) then
+		return false
+	end
+
+	local level_name = level.name()
+	if (not level_name) or (level_name == STR_EMPTY) then
+		return false
+	end
+
+	local smart_list = alun_utils.collect_section(ini, level_name)
+	if (not smart_list) or (#smart_list < 1) then
+		return false
+	end
+
+	local anomaly_max_number = ini:r_float_ex("field_properties", "anomaly_max_number") or 0
+	if anomaly_max_number < 1 then
+		return false
+	end
+
+	local target_id = anom_obj:id()
+
+	for _, smart_name in pairs(smart_list) do
+		for j = 1, anomaly_max_number do
+			local saved_id = utils.load_var(db.actor, strformat("drx_da_anom_id_%s_%s", smart_name, j), nil)
+			if saved_id == target_id then
+				utils.save_var(db.actor, strformat("drx_da_anom_active_%s_%s", smart_name, j), is_enabled)
+				if is_enabled then
+					anom_obj:enable_anomaly()
+				else
+					anom_obj:disable_anomaly()
+				end
+				return true
+			end
+		end
+	end
+
+	return false
+end
+
+-- \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
