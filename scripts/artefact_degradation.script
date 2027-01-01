@@ -88,6 +88,8 @@ local function try_restore_condition(art)
 	end
 
 	art:set_condition(1)
+
+	xr_effects.disable_actor_nightvision()
 	level.add_pp_effector("teleport.ppe", 2008, false)
 end
 
