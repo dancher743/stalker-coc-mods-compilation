@@ -72,6 +72,7 @@ All notable changes to this project will be documented in this file.
 - Fixed packet payload size calculation and undefined variable error in `stpk_utils.script`
 - Fixed randomization, spawn attempt limit and initial state refresh in Dynamic Anomalies
 - Added missing night vision off to `try_restore_condition` function in `artefact_degradation.script`
+- Fixed off-center ammo icon position on the HUD
 
 ### Optimization
 - Refactored debug mode of `sound_ambient.script`
