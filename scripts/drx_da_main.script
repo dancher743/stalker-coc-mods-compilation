@@ -185,6 +185,9 @@ function drx_da_spawn_anomalies_current_level( )
 	utils.save_var( db.actor, strformat( anomalies_spawned_var, level_name ), true )
 	printf( "DRX DA: Dynamic anomalies generated for %s", level_name )
 
+	-- Immediately apply activity flags to the newly spawned anomalies:
+	drx_da_set_refresh_flag( true )
+
 	-- Set return value:
 	return true
 
@@ -412,7 +415,7 @@ function drx_da_generate_position( smart_name )
 	local max_offset_x = (ini:r_float_ex( "location_offset", "max_offset_x" ) or 0)
 	local max_offset_y = (ini:r_float_ex( "location_offset", "max_offset_y" ) or 0)
 	local max_offset_z = (ini:r_float_ex( "location_offset", "max_offset_z" ) or 0)
-	local num_tries = (ini:r_float_ex( "location_offset", "max_offset_z" ) or 1)
+	local num_tries = (ini:r_float_ex( "location_offset", "max_tries" ) or 1)
 
 	-- Try to generate valid positional data on the ground:
 	local pos = vector( ):set( 0, 0, 0 )
@@ -581,7 +584,7 @@ function drx_da_randomize_anomalies( )
 							break
 						end
 						local random_number = math.random( 1, #anoms_list )
-						table.insert( anoms_to_activate, string.format( "drx_da_anom_id_%s_%s", smart_name, random_number ) )
+						table.insert( anoms_to_activate, anoms_list[random_number] )
 						table.remove( anoms_list, random_number )
 					end
 
