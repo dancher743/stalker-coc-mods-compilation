@@ -5,20 +5,21 @@ All notable changes to this project will be documented in this file.
 ## [1.6.0] - Unreleased
 
 ### Features
-- Added the Artifact Merger item. Look for this item at the Military Outpost in Cordon after disabling the Brain Scorcher
-- Added the Returner item, allowing players to mark a position and teleport back to it instead of save/load. Look for this item at the Abandoned Lab in Generators
-- Added the Safety regulations item to Lab X-18. Allows you speed up the psi-helmet calibration
 - Added a new type of news to Dynamic News: "Zone State"
+- Added the Artifact Merger item. Look for this item at the Military Outpost in Cordon after disabling the Brain Scorcher
+- Added the Returner item, allowing players to mark a position and teleport back to it instead of save/load. Look for this item at the Sarcophagus
+- Added the Safety regulations item to Lab X-18. Allows you speed up the psi-helmet calibration
+- Added the Anomaly Disintegrator item to War Lab
 - Extended Hand radio item! Can be used to issue commands to a military helicopter after attacking a stalker or a mutant.
 - Added food degradation (with option, false by default) and Food analyzer item at the Vehicle Station in Cordon
 - The Artifact degradation feature has been fixed and refined
+- Added Silver Medallion to new game loadouts to ease early-game finances
 - Added Tiss S12 weapon (special thanks to the OLR 3.0 mod for the idea!)
 - Added controller with zombies squad
 - Added amount and chance options to Offline Combat feature
 - Restored grass density and grass distance options
 - Reworked squad migration
 - Improved, fixed and optimized S.W.T.C Call of Chernobyl shaders
-- Added Silver Medallion to new game loadouts to ease early-game finances
 - Softly reworked new game loadouts
 
 ### Improvements

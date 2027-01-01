@@ -212,6 +212,6 @@
 		<text>Anomaly Disintegrator</text>
 	</string>
 	<string id="st_anomaly_disintegrator_desc">
-		<text>An experimental device capable of neutralizing a dynamic anomaly within a 10 m radius. The device is powerless against large static anomaly fields.</text>
+		<text>An experimental device capable of neutralizing a dynamic anomaly within a 10 meter radius. The device is powerless against large static anomaly fields.</text>
 	</string>
 </string_table>
