@@ -185,6 +185,9 @@ function drx_da_spawn_anomalies_current_level( )
 	utils.save_var( db.actor, strformat( anomalies_spawned_var, level_name ), true )
 	printf( "DRX DA: Dynamic anomalies generated for %s", level_name )
 
+	-- Immediately apply activity flags to the newly spawned anomalies:
+	drx_da_set_refresh_flag( true )
+
 	-- Set return value:
 	return true
 
@@ -412,7 +415,7 @@ function drx_da_generate_position( smart_name )
 	local max_offset_x = (ini:r_float_ex( "location_offset", "max_offset_x" ) or 0)
 	local max_offset_y = (ini:r_float_ex( "location_offset", "max_offset_y" ) or 0)
 	local max_offset_z = (ini:r_float_ex( "location_offset", "max_offset_z" ) or 0)
-	local num_tries = (ini:r_float_ex( "location_offset", "max_offset_z" ) or 1)
+	local num_tries = (ini:r_float_ex( "location_offset", "max_tries" ) or 1)
 
 	-- Try to generate valid positional data on the ground:
 	local pos = vector( ):set( 0, 0, 0 )
@@ -581,7 +584,7 @@ function drx_da_randomize_anomalies( )
 							break
 						end
 						local random_number = math.random( 1, #anoms_list )
-						table.insert( anoms_to_activate, string.format( "drx_da_anom_id_%s_%s", smart_name, random_number ) )
+						table.insert( anoms_to_activate, anoms_list[random_number] )
 						table.remove( anoms_list, random_number )
 					end
 
@@ -877,6 +880,95 @@ end
 function on_game_start( )
 	RegisterScriptCallback( "actor_on_update", drx_da_actor_on_update_callback )
 	RegisterScriptCallback( "on_game_load", drx_da_on_game_load_callback )
+end
+
+-- \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+
+
+-- ////////////////////////////////////////////////////////////////////////////////////////////////
+--
+-- Added by Dancher
+--
+-- ------------------------------------------------------------------------------------------------
+
+function get_nearest_anomaly(position, range)
+	local level_name = level.name()
+	if (not level_name) or (level_name == STR_EMPTY) then
+		return nil
+	end
+
+	local smart_list = alun_utils.collect_section(ini, level_name)
+	if (not smart_list) or (#smart_list < 1) then
+		return nil
+	end
+
+	local anomaly_max_number = ini:r_float_ex("field_properties", "anomaly_max_number") or 0
+	if anomaly_max_number < 1 then
+		return nil
+	end
+
+	local max_dist_sqr = range * range
+	local nearest_anomaly = nil
+
+	for _, smart_name in pairs(smart_list) do
+		for j = 1, anomaly_max_number do
+			if utils.load_var(db.actor, strformat("drx_da_anom_active_%s_%s", smart_name, j), false) == true then
+				local anom_id = utils.load_var(db.actor, strformat("drx_da_anom_id_%s_%s", smart_name, j), nil)
+				if anom_id then
+					local anom_obj = level.object_by_id(anom_id)
+					if anom_obj then
+						local dist_sqr = position:distance_to_sqr(anom_obj:position())
+						if dist_sqr <= max_dist_sqr then
+							max_dist_sqr = dist_sqr
+							nearest_anomaly = anom_obj
+						end
+					end
+				end
+			end
+		end
+	end
+
+	return nearest_anomaly
+end
+
+function enable_anomaly(anom_obj, is_enabled)
+	if not (anom_obj) then
+		return false
+	end
+
+	local level_name = level.name()
+	if (not level_name) or (level_name == STR_EMPTY) then
+		return false
+	end
+
+	local smart_list = alun_utils.collect_section(ini, level_name)
+	if (not smart_list) or (#smart_list < 1) then
+		return false
+	end
+
+	local anomaly_max_number = ini:r_float_ex("field_properties", "anomaly_max_number") or 0
+	if anomaly_max_number < 1 then
+		return false
+	end
+
+	local target_id = anom_obj:id()
+
+	for _, smart_name in pairs(smart_list) do
+		for j = 1, anomaly_max_number do
+			local saved_id = utils.load_var(db.actor, strformat("drx_da_anom_id_%s_%s", smart_name, j), nil)
+			if saved_id == target_id then
+				utils.save_var(db.actor, strformat("drx_da_anom_active_%s_%s", smart_name, j), is_enabled)
+				if is_enabled then
+					anom_obj:enable_anomaly()
+				else
+					anom_obj:disable_anomaly()
+				end
+				return true
+			end
+		end
+	end
+
+	return false
 end
 
 -- \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\

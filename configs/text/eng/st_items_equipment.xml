@@ -191,7 +191,7 @@
 		<text>Returner</text>
 	</string>
 	<string id="st_returner_descr">
-		<text>A device that allows for instant teleportation to a previously set position within a 30 meter radius.</text>
+		<text>A prototype of a device that allows for instant teleportation to a previously set position within a 30 meter radius.</text>
 	</string>
 	
 	<string id="st_food_analyzer">
@@ -206,5 +206,12 @@
 	</string>
 	<string id="actor_medallion_desc">
 		<text>A family medallion made of pure silver that can be sold for 50,000 RU.</text>
+	</string>
+	
+	<string id="st_anomaly_disintegrator_name">
+		<text>Anomaly Disintegrator</text>
+	</string>
+	<string id="st_anomaly_disintegrator_desc">
+		<text>An experimental device capable of neutralizing a dynamic anomaly within a 10 meter radius. The device is powerless against large static anomaly fields.</text>
 	</string>
 </string_table>
